@@ -1,0 +1,37 @@
+== Cuentas
+
+.UML Cuentas
+[uml,file="cuentas.png"]
+--
+left to right direction
+skinparam packageStyle rect
+
+class Cuentas{
+    Cuenta,
+    EmpresaId,
+    Nombre,
+    Naturaleza,
+    CuentaPadre,
+    EsInicial,
+    EsDetalle,
+    EsDeResultados,
+    CodigoSat,
+    CreadoPorId,
+    FechaCreacion,
+    ActualizadoPorId,
+    FechaActualizacion
+}
+
+class Saldos{
+    Cuenta,
+    EmpresaId,
+    Ejercicio,
+    Periodo,
+    Importe
+}
+
+class Empresas{
+    Id,
+    Nombre
+}
+--

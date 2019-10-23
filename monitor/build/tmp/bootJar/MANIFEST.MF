@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Start-Class: com.cacti.workshop.microservices.Dia14EurekaServerApplica
+ tion
+Main-Class: org.springframework.boot.loader.JarLauncher
+

@@ -1,0 +1,116 @@
+buildscript {
+	ext {
+		springBootVersion = '2.1.8.RELEASE'
+	}
+	repositories {
+		jcenter()
+		mavenCentral()
+	}
+	dependencies {
+		classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+		classpath 'com.bmuschko:gradle-docker-plugin:3.5.0'
+		classpath("org.asciidoctor:asciidoctor-gradle-plugin:1.5.3")
+	}
+}
+
+plugins {
+	id 'org.springframework.boot' version '2.1.8.RELEASE'
+	id 'io.spring.dependency-management' version '1.0.8.RELEASE'
+	id 'java'
+}
+
+apply plugin: 'org.springframework.boot'
+apply plugin: 'jacoco'
+apply plugin: 'org.asciidoctor.convert'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: com.bmuschko.gradle.docker.DockerRemoteApiPlugin
+
+group = 'com.pablo'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '1.8'
+
+configurations {
+	developmentOnly
+	runtimeClasspath {
+		extendsFrom developmentOnly
+	}
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	jcenter()
+}
+
+ext {
+	set('springCloudVersion', "Greenwich.SR3")
+	springBootAdminVersion = '2.0.2'
+}
+
+asciidoctor {
+	sourceDir 'src/main/asciidoc'
+	attributes 	'snippets': file('build/snippets'),
+			'toc': 'left'
+}
+
+bootJar {
+	baseName('cuentas')
+	version('')
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
+	compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')
+
+	implementation 'org.flywaydb:flyway-core'
+	compileOnly 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	//testCompile('org.springframework.cloud:spring-cloud-contract-wiremock')
+	testCompile('org.springframework.restdocs:spring-restdocs-mockmvc')
+	testCompile('org.springframework.cloud:spring-cloud-starter-netflix-ribbon')
+
+	implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+
+	compile('org.springframework.cloud:spring-cloud-starter-sleuth')
+	compile "org.springframework.cloud:spring-cloud-starter-zipkin"
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "de.codecentric:spring-boot-admin-dependencies:${springBootAdminVersion}"
+		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+	}
+}
+
+task createDockerfile(type: com.bmuschko.gradle.docker.tasks.image.Dockerfile) {
+	destFile = project.file('build/libs/Dockerfile')
+	from 'openjdk:8u171-jre-slim'
+	maintainer 'pablo "kw_z@hotmail.com"'
+	copyFile 'cuentas.jar', '/opt/cuentas.jar'
+
+	exposePort 8082
+	entryPoint 'java', "-Djava.awt.headless=true", "-Xms256m", "-Xmx256m", '-jar', '/opt/cuentas.jar'
+}
+
+task buildImage(type: com.bmuschko.gradle.docker.tasks.image.DockerBuildImage) {
+	dependsOn createDockerfile
+	inputDir = createDockerfile.destFile.parentFile
+	tag = 'pablo32/cuentas:' + project.version.toLowerCase()
+}
+
+task pushImage(type: com.bmuschko.gradle.docker.tasks.image.DockerPushImage) {
+	dependsOn buildImage
+	imageName = buildImage.tag
+}
+
+createDockerfile.dependsOn bootJar

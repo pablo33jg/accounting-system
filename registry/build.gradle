@@ -1,0 +1,76 @@
+buildscript {
+  ext {
+    springBootVersion = '2.0.4.RELEASE'
+  }
+  repositories {
+    jcenter()
+    mavenCentral()
+  }
+  dependencies {
+    classpath("org.springframework.boot:spring-boot-gradle-plugin:${ springBootVersion }")
+    classpath 'com.bmuschko:gradle-docker-plugin:3.5.0'
+  }
+}
+
+apply plugin: 'java'
+apply plugin: 'eclipse'
+apply plugin: 'idea'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: com.bmuschko.gradle.docker.DockerRemoteApiPlugin
+
+version = '0.0.1'
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+  jcenter()
+  mavenCentral()
+}
+
+ext {
+  springCloudVersion = 'Finchley.SR1'
+}
+
+dependencyManagement {
+  imports {
+    mavenBom "org.springframework.cloud:spring-cloud-dependencies:${ springCloudVersion }"
+  }
+}
+
+dependencies {
+  compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-server')
+
+  //Para hacer distributed tracing
+  compile('org.springframework.cloud:spring-cloud-starter-sleuth')
+  //Envia las trazas a Zipkin por HTTP
+  compile "org.springframework.cloud:spring-cloud-starter-zipkin"
+
+  testCompile('org.springframework.boot:spring-boot-starter-test')
+}
+
+task createDockerfile(type: com.bmuschko.gradle.docker.tasks.image.Dockerfile) {
+  destFile = project.file('build/libs/Dockerfile')
+  from 'openjdk:8u171-slim'
+  maintainer 'Aqui tu nombre "kw_z@hotmail.com"'
+  copyFile 'registry-' + version + '.jar', '/opt/service.jar'
+  exposePort 8761
+  entryPoint 'java', "-Djava.awt.headless=true", "-Xms128m", "-Xmx128m", '-jar', '/opt/service.jar'
+}
+
+task buildImage(type: com.bmuschko.gradle.docker.tasks.image.DockerBuildImage) {
+  dependsOn createDockerfile
+  inputDir = createDockerfile.destFile.parentFile
+  tag = 'pablo32/registry:' + project.version.toLowerCase()
+}
+
+task pushImage(type: com.bmuschko.gradle.docker.tasks.image.DockerPushImage) {
+  dependsOn buildImage
+  imageName = buildImage.tag
+}
+
+createDockerfile.dependsOn bootJar
+
+bootJar {
+  launchScript()
+}
