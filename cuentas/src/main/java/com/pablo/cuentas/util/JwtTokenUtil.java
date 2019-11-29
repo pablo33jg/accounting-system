@@ -1,6 +1,6 @@
-package com.pablo.login.util;
+package com.pablo.cuentas.util;
 
-import com.pablo.login.model.Usuarios;
+import com.pablo.cuentas.model.UsuariosBean;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -27,9 +27,9 @@ public class JwtTokenUtil implements Serializable {
         return getClaimFromToken(token, Claims::getSubject);
     }
 
-    public Usuarios getClaim(String token){
+    public UsuariosBean getClaim(String token){
         final Claims claims = getAllClaimsFromToken(token);
-        return Usuarios.builder().empresaId(claims.get("empresaId",Integer.class))
+        return UsuariosBean.builder().empresaId(claims.get("empresaId", Integer.class))
                 .userName(claims.getSubject())
                 .rolId(claims.get("rolId", Integer.class)).build();
     }
@@ -51,7 +51,7 @@ public class JwtTokenUtil implements Serializable {
         return expiration.before(new Date());
     }
     //generate token for user
-    public String generateToken(Usuarios userDetails) {
+    public String generateToken(UsuariosBean userDetails) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("empresaId", userDetails.getEmpresaId());
         claims.put("rolId", userDetails.getRolId());

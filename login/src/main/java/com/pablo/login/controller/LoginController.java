@@ -7,14 +7,16 @@ import com.pablo.login.model.Usuarios;
 import com.pablo.login.service.NonceService;
 import com.pablo.login.service.UsuariosService;
 import com.pablo.login.service.UtilService;
+import com.pablo.login.util.JwtResponse;
+import com.pablo.login.util.JwtTokenUtil;
 import com.pablo.login.util.Util;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Calendar;
 import java.util.HashMap;
@@ -22,12 +24,15 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("v1")
+@CrossOrigin
 public class LoginController {
 
     private final NonceService nonceService;
     private final UsuariosService usuariosService;
     private final ObjectMapper objectMapper;
     private final UtilService utilService;
+    private final JwtTokenUtil jwtTokenUtil;
+    private final AuthenticationManager authenticationManager;
 
     @Value("${seconds-expire}")
     private Integer secons;
@@ -36,15 +41,19 @@ public class LoginController {
             NonceService nonceService,
             UsuariosService usuariosService,
             ObjectMapper objectMapper,
-            UtilService utilService){
+            UtilService utilService,
+            JwtTokenUtil jwtTokenUtil,
+            AuthenticationManager authenticationManager){
         this.usuariosService = usuariosService;
         this.nonceService = nonceService;
         this.objectMapper = objectMapper;
         this.utilService = utilService;
+        this.jwtTokenUtil = jwtTokenUtil;
+        this.authenticationManager = authenticationManager;
     }
 
-    @PostMapping("login")
-    public HttpEntity login(
+    @PostMapping("loginaaa")
+    public HttpEntity logina(
             @RequestParam("nonceId") Integer nonceId,
             @RequestParam("servicekey") String serviceKey
     ){
@@ -69,6 +78,21 @@ public class LoginController {
         map.put("expires", secons);
 
         return ResponseEntity.ok(map);
+    }
+
+    @PostMapping("login")
+    public JwtResponse login(
+            @RequestBody Usuarios usuarios,
+            @RequestParam("pwd") String password
+    ){
+        authenticate(usuarios.getUserName(), password);
+        final Usuarios userDetails = usuariosService.findByUserName(usuarios.getUserName());
+        final String token = jwtTokenUtil.generateToken(userDetails);
+        return JwtResponse.builder().token(token).build();
+    }
+
+    private void authenticate(String userName, String password){
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(userName, password));
     }
 
     @PostMapping("logout")

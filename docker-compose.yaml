@@ -30,7 +30,7 @@ services:
   login-service:
     image: pablo32/login:0.0.1-snapshot
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.11;databaseName=usuarios
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.4;databaseName=usuarios
       - SPRING_DATASOURCE_USERNAME=adminu
       - SPRING_DATASOURCE_PASSWORD=3124ep5U1
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
@@ -44,9 +44,25 @@ services:
   cuentas-service:
     image: pablo32/cuentas:0.0.1-snapshot
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.11;databaseName=cuentas
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.4;databaseName=cuentas
       - SPRING_DATASOURCE_USERNAME=cuentasu
       - SPRING_DATASOURCE_PASSWORD=3124ep5C1
+      - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+      - SPRING_BOOT_ADMIN_URL=http://monitor:8080
+      #- SPRING_JPA_SHOW_SQL=true
+    links:
+      #- postgres
+      - registry
+      - zipkin
+      - monitor
+      #- logstash
+  empresas-service:
+    image: pablo32/empresas:0.0.1-snapshot
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.4;databaseName=empresas
+      - SPRING_DATASOURCE_USERNAME=empresasu
+      - SPRING_DATASOURCE_PASSWORD=3124ep5E1
       - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
       - SPRING_BOOT_ADMIN_URL=http://monitor:8080

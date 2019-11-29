@@ -4,9 +4,15 @@ import com.pablo.login.exception.AuthTokenExpireException;
 import com.pablo.login.exception.DescriptionEntityNotFoundException;
 import com.pablo.login.model.Usuarios;
 import com.pablo.login.service.UsuariosService;
+import com.pablo.login.util.JwtTokenUtil;
+import io.jsonwebtoken.ExpiredJwtException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 
 import javax.servlet.*;
@@ -25,6 +31,9 @@ public class LoginFilter implements Filter {
     @Autowired
     private UsuariosService usuariosService;
 
+    @Autowired
+    private JwtTokenUtil jwtTokenUtil;
+
     @Override
     public void doFilter(
             ServletRequest servletRequest,
@@ -41,7 +50,10 @@ public class LoginFilter implements Filter {
 
         response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
 
+
         HttpServletRequest httpRequest = (HttpServletRequest)servletRequest;
+
+        final String requestTokenHeader = httpRequest.getHeader("authToken");
 
         String path = httpRequest.getRequestURI();
         String method = httpRequest.getMethod();
@@ -58,7 +70,7 @@ public class LoginFilter implements Filter {
                         !path.equals(context + "/v1/nonce") &&
                         !path.equals(context + "/v1/nonce/")) {
                     try {
-                        if (!isAuthTokenValid(authToken, environment)) {
+                        if (!isValidJwtToken(authToken, httpRequest)) {
                             System.out.println("El authtoken " + authToken + " Es invalido");
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
                             return;
@@ -66,12 +78,35 @@ public class LoginFilter implements Filter {
                     } catch (AuthTokenExpireException e) {
                         response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
                         return;
+                    } catch (IllegalArgumentException | ExpiredJwtException e){
+                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
+                        return;
                     }
                 }
             }
         }
 
         filterChain.doFilter(servletRequest, response);
+    }
+
+    public Boolean isValidJwtToken(String requestTokenHeader, HttpServletRequest request){
+        if(requestTokenHeader !=null && requestTokenHeader.startsWith("Bearer ")){
+            String jwtToken = requestTokenHeader.substring(7);
+            String userName = jwtTokenUtil.getUsernameFromToken(jwtToken);
+            if(SecurityContextHolder.getContext().getAuthentication() == null){
+                UserDetails userDetails = usuariosService.loadUserByUsername(userName);
+
+                if(jwtTokenUtil.validateToken(jwtToken, userDetails)){
+                    UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                    usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+                }
+            }
+            return true;
+        }else{
+            System.out.println("No existe el jwt");
+            return false;
+        }
     }
 
     public Boolean isAuthTokenValid(String authToken, String environment ) throws AuthTokenExpireException{

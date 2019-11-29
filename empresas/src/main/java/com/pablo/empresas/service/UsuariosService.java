@@ -1,7 +1,7 @@
-package com.pablo.cuentas.service;
+package com.pablo.empresas.service;
 
-import com.pablo.cuentas.model.UsuariosBean;
-import com.pablo.cuentas.util.JwtTokenUtil;
+import com.pablo.empresas.model.UsuariosBean;
+import com.pablo.empresas.util.JwtTokenUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;

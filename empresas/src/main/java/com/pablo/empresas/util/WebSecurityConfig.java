@@ -1,7 +1,7 @@
-package com.pablo.cuentas.util;
+package com.pablo.empresas.util;
 
-import com.pablo.cuentas.filter.CuentasFilter;
-import com.pablo.cuentas.model.Cuentas;
+import com.pablo.empresas.filter.RequestFilter;
+import feign.Request;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -29,7 +29,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     private UserDetailsService userDetailsService;
 
     @Autowired
-    private CuentasFilter cuentasFilter;
+    private RequestFilter requestFilter;
 
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
@@ -55,7 +55,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         // We don't need CSRF for this example
         httpSecurity.csrf().disable()
         // dont authenticate this particular request
-                .authorizeRequests().antMatchers("/v1/login", "/actuator").permitAll().
+                .authorizeRequests().antMatchers("/v1/login", "/actuator", "/actuator/health", "/actuator/env",
+                "/actuator/metrics", "/actuator/httptrace:trace", "/actuator/threaddump:dump", "/actuator/jolokia", "/actuator/info",
+                "/actuator/logfile", "/actuator/refresh", "/actuator/flyway", "/actuator/liquibase", "/actuator/heapdump", "/actuator/loggers", "/actuator/auditevents").permitAll().
         // all other requests need to be authenticated
         anyRequest().authenticated().and().
         // make sure we use stateless session; session won't be used to
@@ -63,7 +65,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         exceptionHandling().authenticationEntryPoint(jwtAuthenticationEntryPoint).and().sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         // Add a filter to validate the tokens with every request
-        httpSecurity.addFilterBefore(cuentasFilter, UsernamePasswordAuthenticationFilter.class);
+        httpSecurity.addFilterBefore(requestFilter, UsernamePasswordAuthenticationFilter.class);
     }
 
 }

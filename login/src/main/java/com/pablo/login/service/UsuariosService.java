@@ -9,16 +9,20 @@ import com.pablo.login.repository.UtilDao;
 import com.pablo.login.util.FiltroWrapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Calendar;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 @Transactional
-public class UsuariosService {
+public class UsuariosService implements UserDetailsService {
 
     @Autowired
     UsuariosRepository usuariosRepository;
@@ -41,6 +45,11 @@ public class UsuariosService {
     public Usuarios findByUserName(String userName){
         return usuariosRepository.findByUserName(userName).
                 orElseThrow(() -> DescriptionEntityNotFoundException.from(userName, Usuarios.class.getSimpleName()));
+    }
+
+    public UserDetails loadUserByUsername(String userName){
+        Usuarios usuario = findByUserName(userName);
+        return new User(usuario.getUserName(), usuario.getPwd(), new LinkedList<>());
     }
 
     public Usuarios findById(Integer id){

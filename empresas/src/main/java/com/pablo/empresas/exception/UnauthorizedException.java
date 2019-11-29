@@ -1,7 +1,5 @@
-package com.pablo.cuentas.exception;
+package com.pablo.empresas.exception;
 
-import lombok.Builder;
-
-public class UnauthorizedException extends RuntimeException{
+public class UnauthorizedException extends RuntimeException {
 
 }

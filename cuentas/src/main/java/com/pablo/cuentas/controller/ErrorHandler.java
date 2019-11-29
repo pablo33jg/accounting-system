@@ -1,8 +1,10 @@
 package com.pablo.cuentas.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.pablo.cuentas.exception.DuplicatedEntityException;
 import com.pablo.cuentas.exception.InvalidRequestException;
 import com.pablo.cuentas.exception.UnauthorizedException;
+import io.jsonwebtoken.MalformedJwtException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpStatus;
@@ -29,5 +31,15 @@ public class ErrorHandler {
     @ExceptionHandler(UnauthorizedException.class)
     public HttpEntity unauthorized(UnauthorizedException e){
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+    }
+
+    @ExceptionHandler(MalformedJwtException.class)
+    public HttpEntity isMalformedJwtException(MalformedJwtException e){
+        return ResponseEntity.status(HttpStatus.PRECONDITION_FAILED).body(null);
+    }
+
+    @ExceptionHandler(DuplicatedEntityException.class)
+    public HttpEntity isDuplicatedEntityException(DuplicatedEntityException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
     }
 }

@@ -32,8 +32,8 @@ public class CuentasService {
     }
 
     private void isDuplicated(Cuentas cuenta){
-        Optional<Cuentas> optional = cuentasRepository.findByNombre(cuenta.getNombre());
-        if(optional.isPresent() && !optional.get().equals(cuenta))
+        Optional<Cuentas> optional = cuentasRepository.findByCuenta(cuenta.getNombre(), cuenta.getEmpresaId());
+        if(optional.isPresent() && optional.get().equals(cuenta))
             throw DuplicatedEntityException.from(cuenta.getCuenta(), Cuentas.class.getSimpleName());
     }
 
@@ -41,8 +41,8 @@ public class CuentasService {
         return exists(cuentasPk);
     }
 
-    public List<Cuentas> findFirstLevel(){
-        return cuentasRepository.findFirstLevel();
+    public List<Cuentas> findFirstLevel(Integer empresaId){
+        return cuentasRepository.findFirstLevel(empresaId);
     }
 
     public List<Cuentas> findNextLevel(CuentasPk cuentaPadre){
@@ -69,12 +69,8 @@ public class CuentasService {
         return entity;
     }
 
-    public List<Cuentas> findNextLdevel(CuentasPk cuentasPk){
-        return cuentasRepository.findNexLevel(cuentasPk.getCuenta(), cuentasPk.getEmpresaId());
-    }
-
     public Boolean hasSubLevels(CuentasPk cuentasPk){
-        if(findNextLdevel(cuentasPk).size() > 0)
+        if(findNextLevel(cuentasPk).size() > 0)
             return true;
         return false;
     }

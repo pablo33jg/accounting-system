@@ -1,4 +1,4 @@
-package com.pablo.cuentas.exception;
+package com.pablo.empresas.exception;
 
 import lombok.Getter;
 import lombok.Setter;

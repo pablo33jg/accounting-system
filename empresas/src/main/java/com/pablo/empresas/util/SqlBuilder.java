@@ -1,9 +1,10 @@
-package com.pablo.cuentas.util;
+package com.pablo.empresas.util;
 
 import org.springframework.stereotype.Component;
 
 import javax.persistence.Query;
 import java.lang.reflect.Field;
+import java.util.Calendar;
 
 @Component
 public class SqlBuilder {
@@ -31,7 +32,12 @@ public class SqlBuilder {
             for (Filtro filtro: filtroWrapper.getFiltros()) {
                 if(!where.isEmpty())
                     where += " AND ";
-                where += filtro.getName() + " " + tipoOperador(filtro.getType()) + " :" + filtro.getName().replace(".", "");
+                if(filtro.getName().equals("fechaCreacion") || filtro.getName().equals("fechaActualizacion")){
+                    filtro.setType("between");
+                    where += filtro.getName() + " " + tipoOperador(filtro.getType()) + " " + tipoParameter(filtro.getType(), filtro.getName());
+                }
+                else
+                    where += filtro.getName() + " " + tipoOperador(filtro.getType()) + " :" + filtro.getName().replace(".", "");
             }
         if(!where.isEmpty())
             where = " WHERE " + where;
@@ -41,13 +47,24 @@ public class SqlBuilder {
     public void setParametersWhere(Query query) throws ClassNotFoundException, NoSuchFieldException, SecurityException {
         if(filtroWrapper.getFiltros() != null)
             for (Filtro filtro: filtroWrapper.getFiltros()) {
+                filtro.calculateValues();
                 String type = getType(filtro.getName());
                 if(type.endsWith("Long"))
                     query.setParameter(filtro.getName().replace(".",""), filtro.getLongValue());
                 else if(type.endsWith("Integer"))
-                    query.setParameter(filtro.getName().replace(".",""), filtro.getLongValue().intValue());
+                    query.setParameter(filtro.getName().replace(".",""), filtro.getIntegerValue());
                 else if(type.endsWith("Boolean"))
                     query.setParameter(filtro.getName().replace(".",""), filtro.getBooleanValue());
+                else if(type.endsWith("Double"))
+                    query.setParameter(filtro.getName().replace(".",""), filtro.getDoubleValue());
+                else if(type.endsWith("Calendar")){
+                    Calendar hasta = Calendar.getInstance();
+                    hasta.setTime(filtro.getCalendarValue().getTime());
+                    hasta.add(Calendar.DAY_OF_YEAR, 1);
+                    hasta = Util.getFecha(hasta);
+                    query.setParameter(filtro.getName() + "desde", filtro.getCalendarValue());
+                    query.setParameter(filtro.getName() + "hasta", hasta);
+                }
                 else
                     query.setParameter(filtro.getName().replace(".",""), tipoParameter(filtro.getType()).replace(":param", filtro.getFilter()));
             }
@@ -101,14 +118,23 @@ public class SqlBuilder {
         switch(tipo) {
             case "contains":
                 return "like";
+            case "between":
+                return "between";
         }
         return "=";
     }
 
-    private String tipoParameter(String tipo) {
+    private String tipoParameter(String tipo){
+        return tipoParameter(tipo, null);
+    }
+
+    private String tipoParameter(String tipo, String nombre) {
         switch(tipo) {
             case "contains":
                 return "%:param%";
+            case "between":
+                nombre = nombre.replace(".", "");
+                return ":" + nombre + "desde AND :" + nombre + "hasta";
         }
         return ":param";
     }

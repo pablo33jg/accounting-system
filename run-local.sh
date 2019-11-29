@@ -19,6 +19,9 @@ cd ../login
 cd ../cuentas
 ./gradlew clean buildImage
 
+cd ../empresas
+./gradlew clean buildImage
+
 cd ..
 
 docker-compose up

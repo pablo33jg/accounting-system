@@ -1,4 +1,4 @@
-package com.pablo.login.util;
+package com.pablo.cuentas.util;
 
 import lombok.Builder;
 import lombok.Getter;

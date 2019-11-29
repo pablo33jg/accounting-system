@@ -1,6 +1,6 @@
-package com.cappdi.control.repository;
+package com.pablo.empresas.repository;
 
-import com.cappdi.control.util.FiltroWrapper;
+import com.pablo.empresas.util.FiltroWrapper;
 
 import java.util.List;
 

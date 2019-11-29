@@ -1,5 +1,6 @@
 package com.pablo.cuentas;
 
+import com.pablo.cuentas.model.Cuentas;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 

@@ -1,6 +1,6 @@
-package com.pablo.cuentas.util;
+package com.pablo.empresas.util;
 
-import com.pablo.cuentas.model.UsuariosBean;
+import com.pablo.empresas.model.UsuariosBean;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

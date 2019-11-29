@@ -1,4 +1,4 @@
-package com.pablo.login.util;
+package com.pablo.cuentas.util;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;

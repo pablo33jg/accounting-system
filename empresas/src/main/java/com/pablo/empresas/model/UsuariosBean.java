@@ -1,4 +1,4 @@
-package com.pablo.cuentas.model;
+package com.pablo.empresas.model;
 
 import lombok.Builder;
 import lombok.Getter;

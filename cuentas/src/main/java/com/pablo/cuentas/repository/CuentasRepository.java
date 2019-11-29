@@ -11,13 +11,14 @@ import java.util.Optional;
 
 public interface CuentasRepository extends JpaRepository<Cuentas, CuentasPk>{
 
-    @Query("FROM Cuentas cuentas WHERE esInicial = 1")
-    List<Cuentas> findFirstLevel();
+    @Query("FROM Cuentas cuentas WHERE esInicial = 1 AND empresaId = :empresaId")
+    List<Cuentas> findFirstLevel(@Param("empresaId")Integer empresaId);
 
     @Query("FROM Cuentas cuentas WHERE cuentaPadre = :cuentaPadre AND empresaId = :empresaId")
     List<Cuentas> findNexLevel(
             @Param("cuentaPadre") String cuentaPadre,
             @Param("empresaId")Integer empresaId);
 
-    Optional<Cuentas> findByNombre(String nombre);
+    @Query("FROM Cuentas cuentas WHERE nombre = :nombre AND empresaId = :empresaId")
+    Optional<Cuentas> findByCuenta(@Param("nombre") String nombre, @Param("empresaId") Integer empresaId);
 }

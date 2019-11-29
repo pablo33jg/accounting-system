@@ -27,6 +27,20 @@ public class Cuentas {
         return CuentasPk.builder().cuenta(cuenta).empresaId(empresaId).build();
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Cuentas cuentas = (Cuentas) o;
+        return Objects.equals(cuenta, cuentas.cuenta) &&
+                Objects.equals(empresaId, cuentas.empresaId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(cuenta, empresaId);
+    }
+
     @Id
     @Column(name = "Cuenta")
     @NotNull
@@ -83,16 +97,4 @@ public class Cuentas {
     @Column(name = "Fechaactualizacion")
     private Calendar fechaActualizacion;
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Cuentas cuentas = (Cuentas) o;
-        return Objects.equals(cuenta, cuentas.cuenta);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(cuenta);
-    }
 }

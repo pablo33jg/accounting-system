@@ -1,9 +1,7 @@
-package com.pablo.cuentas.controller;
+package com.pablo.empresas.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.pablo.cuentas.exception.DuplicatedEntityException;
-import com.pablo.cuentas.exception.InvalidRequestException;
-import com.pablo.cuentas.exception.UnauthorizedException;
+import com.pablo.empresas.exception.*;
 import io.jsonwebtoken.MalformedJwtException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
@@ -40,6 +38,22 @@ public class ErrorHandler {
 
     @ExceptionHandler(DuplicatedEntityException.class)
     public HttpEntity isDuplicatedEntityException(DuplicatedEntityException e){
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+        HashMap<String, Object> body = new HashMap<>();
+        body.put("message", e.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
+    @ExceptionHandler(IdEntityNotFoundException.class)
+    public HttpEntity entityWithIdNotFound(IdEntityNotFoundException exception){
+        HashMap<String, Object> body = new HashMap<>();
+        body.put("message", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(InvalidRfcException.class)
+    public HttpEntity invalidRfc(InvalidRfcException exception){
+        HashMap<String, Object> body = new HashMap<>();
+        body.put("message", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 }

@@ -15,4 +15,7 @@ public interface EmpresasRepository extends CrudRepository<Empresas, Integer>, C
 
     @Query("FROM Empresas empresas WHERE rfc = :rfc")
     Optional<Empresas> findByRfc(@Param("rfc")String rfc);
+
+    @Query("FROM Empresas empresas WHERE nombre = :nombre")
+    Optional<Empresas> findByNombre(@Param("nombre") String nombre);
 }

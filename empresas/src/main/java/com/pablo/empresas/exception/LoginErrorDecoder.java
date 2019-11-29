@@ -1,4 +1,4 @@
-package com.pablo.cuentas.exception;
+package com.pablo.empresas.exception;
 
 import feign.Response;
 import feign.codec.ErrorDecoder;

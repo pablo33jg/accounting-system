@@ -40,6 +40,20 @@ END
 
 GO
 
+IF NOT EXISTS
+    (SELECT name
+     FROM master.sys.server_principals
+     WHERE name = 'empresasu')
+BEGIN
+  CREATE LOGIN empresasu WITH PASSWORD = '3124ep5E1'
+
+  CREATE USER empresasu FOR LOGIN empresasu
+
+  ALTER SERVER ROLE sysadmin ADD MEMBER empresasu
+END
+
+GO
+
 IF NOT EXISTS (SELECT name FROM master.dbo.sysdatabases
 WHERE '[' + name + ']' = 'cuentas'
 OR name = 'cuentas')
@@ -63,4 +77,13 @@ WHERE '[' + name + ']'  = 'usuarios'
 OR name = 'usuarios')
 BEGIN
   CREATE DATABASE usuarios
+END
+
+GO
+
+IF NOT EXISTS (SELECT name FROM master.dbo.sysdatabases
+WHERE '[' + name + ']'  = 'empresas'
+OR name = 'empresas')
+BEGIN
+  CREATE DATABASE empresas
 END

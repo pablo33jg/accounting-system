@@ -1,8 +1,16 @@
 package com.pablo.cuentas.filter;
 
+import com.pablo.cuentas.exception.AuthTokenExpireException;
+import com.pablo.cuentas.service.UsuariosService;
+import com.pablo.cuentas.util.JwtTokenUtil;
+import io.jsonwebtoken.ExpiredJwtException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 
 import javax.servlet.*;
@@ -17,6 +25,12 @@ public class CuentasFilter implements Filter {
 
     @Value("${environment}")
     private String environment;
+
+    @Autowired
+    UsuariosService usuariosService;
+
+    @Autowired
+    private JwtTokenUtil jwtTokenUtil;
 
     @Override
     public void doFilter(
@@ -41,13 +55,53 @@ public class CuentasFilter implements Filter {
         String authToken = httpRequest.getHeader( "authToken" );
         String context = httpRequest.getContextPath();
 
-        if(httpRequest.getMethod().equals("OPTIONS") || !path.startsWith(context + "/actuator")){
+        System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
+        if(environment.equals("prod")) {
+            if(httpRequest.getMethod().equals("OPTIONS") || path.startsWith(context + "/actuator")){
 
-        }
-        else {
-            System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
+            }
+            else {
+                System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
+                if (!path.equals(context + "/v1/login") &&
+                        !path.equals(context + "/v1/nonce") &&
+                        !path.equals(context + "/v1/nonce/")) {
+                    try {
+                        if (!isValidJwtToken(authToken, httpRequest)) {
+                            System.out.println("El authtoken " + authToken + " Es invalido");
+                            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+                            return;
+                        }
+                    } catch (AuthTokenExpireException e) {
+                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
+                        return;
+                    } catch (IllegalArgumentException | ExpiredJwtException e){
+                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
+                        return;
+                    }
+                }
+            }
         }
 
         filterChain.doFilter(servletRequest, response);
+    }
+
+    public Boolean isValidJwtToken(String requestTokenHeader, HttpServletRequest request){
+        if(requestTokenHeader !=null && requestTokenHeader.startsWith("Bearer ")){
+            String jwtToken = requestTokenHeader.substring(7);
+            //String userName = jwtTokenUtil.getUsernameFromToken(jwtToken);
+            if(SecurityContextHolder.getContext().getAuthentication() == null){
+                UserDetails userDetails = usuariosService.loadUserByUsername(jwtToken);
+
+                if(jwtTokenUtil.validateToken(jwtToken, userDetails)){
+                    UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                    usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+                }
+            }
+            return true;
+        }else{
+            System.out.println("No existe el jwt");
+            return false;
+        }
     }
 }

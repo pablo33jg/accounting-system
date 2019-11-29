@@ -1,5 +1,4 @@
 Manifest-Version: 1.0
-Start-Class: com.circulosiete.curso.microservices.ZuulServerApplicatio
- n
 Main-Class: org.springframework.boot.loader.JarLauncher
+Start-Class: com.circulosiete.curso.microservices.ZuulServerApplication
 

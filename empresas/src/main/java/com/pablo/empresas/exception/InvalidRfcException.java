@@ -4,30 +4,21 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Tolerate;
-import org.springframework.validation.FieldError;
-import org.springframework.validation.ObjectError;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Builder
 @Getter
 @Setter
-public class InvalidRequestException extends RuntimeException {
+public class InvalidRfcException extends RuntimeException {
     private String message;
-    private List<String> errores;
 
     @Tolerate
-    InvalidRequestException() {}
+    InvalidRfcException() {}
 
-    public static InvalidRequestException from(String message, List<ObjectError> errores){
-        List<String> e = errores.stream()
-                .map(error -> (FieldError)error)
-                .map(error -> error.getField() + "-" + error.getDefaultMessage())
-                .collect(Collectors.toList());
-        return InvalidRequestException.builder()
+    public static InvalidRfcException from(String rfc, Integer tipoPersona){
+        String tipo = tipoPersona.equals(1) ? "Moral" : "Física";
+        String message = String.format("El rfc %s es incorrecto para el tipo de personas %s", rfc, tipo);
+        return InvalidRfcException.builder()
                 .message(message)
-                .errores(e)
                 .build();
     }
 }

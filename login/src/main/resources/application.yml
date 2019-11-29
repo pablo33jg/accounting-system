@@ -47,3 +47,4 @@ spring.datasource:
 seconds-expire: 43200
 environment: prod
 #logging.pattern.console:
+jwt.secret: pablo

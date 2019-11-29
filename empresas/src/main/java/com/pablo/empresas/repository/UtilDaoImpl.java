@@ -1,6 +1,6 @@
-package com.cappdi.control.repository;
+package com.pablo.empresas.repository;
 
-import com.cappdi.control.util.Util;
+import com.pablo.empresas.util.Util;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;

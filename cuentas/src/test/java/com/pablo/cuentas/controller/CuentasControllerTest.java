@@ -4,8 +4,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 //import lombok.extern.slf4j.Slf4j;
 import com.pablo.cuentas.CuentasApplication;
 import com.pablo.cuentas.model.Cuentas;
+import com.pablo.cuentas.model.CuentasPk;
+import com.pablo.cuentas.model.UsuariosBean;
 import com.pablo.cuentas.service.CuentasService;
 import com.pablo.cuentas.service.UsuariosRemoteCliente;
+import com.pablo.cuentas.service.UsuariosService;
+import com.pablo.cuentas.util.JwtTokenUtil;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -42,6 +46,7 @@ import static org.springframework.restdocs.payload.PayloadDocumentation.*;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
@@ -66,7 +71,6 @@ import static org.hamcrest.Matchers.*;
 public class CuentasControllerTest {
 
     private static ObjectMapper mapper = new ObjectMapper();
-    private MockMvc mockMvc;
     private MockRestServiceServer mockRestServiceServer;
 
     @Autowired
@@ -75,8 +79,11 @@ public class CuentasControllerTest {
     /*@Autowired
     private RestOperations restOperations;*/
 
+    //@Autowired
+    //UsuariosRemoteCliente usuariosRemoteCliente;
+
     @Autowired
-    UsuariosRemoteCliente usuariosRemoteCliente;
+    private MockMvc mockMvc;
 
     @Autowired
     private CuentasService cuentasService;
@@ -84,21 +91,27 @@ public class CuentasControllerTest {
     @Autowired
     ObjectMapper objectMapper;
 
+    @Autowired
+    JwtTokenUtil jwtTokenUtil;
+
+    private UsuariosBean usuario;
+    private String token;
+
     @Before
     public void setUp() throws Exception{
-        mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
-        //mockRestServiceServer = MockRestServiceServer.createServer((RestTemplate)restOperations);
-        RestTemplate restTemplate = new RestTemplate();
-        mockRestServiceServer = MockRestServiceServer.bindTo(restTemplate).build();
+        usuario = UsuariosBean.builder()
+                .id(10000)
+                .userName("admin")
+                .empresaId(1)
+                .build();
+        token = "Bearer " + jwtTokenUtil.generateToken(usuario);
     }
 
     @Test
     public void insertCuentas() throws Exception{
-        expectRestCallSuccess();
-
         Cuentas cuentas = Cuentas.builder()
                 .cuenta("100100100")
-                .empresaId(1)
+                .empresaId(usuario.getEmpresaId())
                 .naturaleza(1)
                 .cuentaPadre("100100000")
                 .nombre("Cuenta detalle")
@@ -113,9 +126,202 @@ public class CuentasControllerTest {
                 post("/v1/cuentas/")
                 .contentType(APPLICATION_JSON)
                 .content(json)
-                .header("authToken", "00000000-0000-0000-0000-000000000000")
+                .header("authToken", token)
         ).andExpect(status().isCreated());
 
+        cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
+        }
+
+    @Test
+    public void shouldFaildWhenIsDuplicated() throws Exception{
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100211")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100100000")
+                .nombre("Cuenta detalle")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        cuentasService.save(cuentas);
+
+        String json = objectMapper.writeValueAsString(cuentas);
+
+        mockMvc.perform(
+                post("/v1/cuentas/")
+                        .contentType(APPLICATION_JSON)
+                        .content(json)
+                        .header("authToken", token)
+        ).andExpect(status().isConflict());
+
+        cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
+    }
+
+    @Test
+    public void shouldDelete() throws Exception{
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100200")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100100000")
+                .nombre("Cuenta detalle")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        cuentasService.save(cuentas);
+
+        mockMvc.perform(
+                delete("/v1/cuentas/" + cuentas.getCuenta() + "?empresaId=" + usuario.getEmpresaId())
+                .contentType(APPLICATION_JSON)
+                .header("authToken", token)
+        ).andExpect(status().isOk());
+    }
+
+    @Test
+    public void shoudGetFirstLevel() throws Exception{
+        List<Cuentas> cuentasList = createCuentas();
+
+        mockMvc.perform(
+                get("/v1/cuentas/by-first-level?empresaId=" + usuario.getEmpresaId())
+                .contentType(APPLICATION_JSON)
+                .header("authToken", token)
+        ).andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        cuentasList.stream()
+                .filter(c -> c.getEsDetalle())
+                .forEach(c -> cuentasService.delete(c.getPk()));
+        cuentasList.stream()
+                .filter(c -> !c.getEsDetalle() && !c.getEsInicial())
+                .forEach(c -> cuentasService.delete(c.getPk()));
+        cuentasList.stream()
+                .filter(c -> c.getEsInicial())
+                .forEach(c -> cuentasService.delete(c.getPk()));
+    }
+
+    @Test
+    public void shouldGetScondLevel() throws Exception{
+        List<Cuentas> cuentasList = createCuentas();
+
+        MvcResult result = mockMvc.perform(
+                get("/v1/cuentas/by-next-level/100000000?empresaId=" + usuario.getEmpresaId())
+                        .contentType(APPLICATION_JSON)
+                        .header("authToken", token)
+        ).andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andReturn();
+
+        String json = result.getResponse().getContentAsString();
+        Cuentas[] animalesArray = objectMapper.readValue(json, Cuentas[].class);
+
+        cuentasList.stream()
+                .filter(c -> c.getEsDetalle())
+                .forEach(c -> cuentasService.delete(c.getPk()));
+        cuentasList.stream()
+                .filter(c -> !c.getEsDetalle() && !c.getEsInicial())
+                .forEach(c -> cuentasService.delete(c.getPk()));
+        cuentasList.stream()
+                .filter(c -> c.getEsInicial())
+                .forEach(c -> cuentasService.delete(c.getPk()));
+    }
+
+    private List<Cuentas> createCuentas(){
+        List<Cuentas> cuentasList = new ArrayList<>();
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100000000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("")
+                .nombre("Cuenta inicial 1")
+                .esDetalle(false)
+                .esInicial(true)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+
+        cuentas = Cuentas.builder()
+                .cuenta("100001000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100000000")
+                .nombre("Cuenta segundo nivel 1")
+                .esDetalle(false)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+
+        cuentas = Cuentas.builder()
+                .cuenta("100001001")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100001000")
+                .nombre("Cuenta detlle 1")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+
+        cuentas = Cuentas.builder()
+                .cuenta("100001002")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100001000")
+                .nombre("Cuenta detlle 2")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+
+        cuentas = Cuentas.builder()
+                .cuenta("100002000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100000000")
+                .nombre("Cuenta nivel 2")
+                .esDetalle(false)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+
+        cuentas = Cuentas.builder()
+                .cuenta("200000000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("")
+                .nombre("Cuenta inicial 2")
+                .esDetalle(false)
+                .esInicial(true)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+
+        cuentas = Cuentas.builder()
+                .cuenta("300000000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("")
+                .nombre("Cuenta inicial 3")
+                .esDetalle(false)
+                .esInicial(true)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+        cuentasList.add(cuentas);
+        return cuentasList;
     }
 
     private void expectRestCallSuccess() {
@@ -146,5 +352,4 @@ public class CuentasControllerTest {
 
         }
     }
-
 }

@@ -63,6 +63,7 @@ bootJar {
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 
 	compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
@@ -83,6 +84,8 @@ dependencies {
 
 	compile('org.springframework.cloud:spring-cloud-starter-sleuth')
 	compile "org.springframework.cloud:spring-cloud-starter-zipkin"
+
+	implementation 'io.jsonwebtoken:jjwt:0.9.1'
 }
 
 dependencyManagement {
@@ -98,7 +101,7 @@ task createDockerfile(type: com.bmuschko.gradle.docker.tasks.image.Dockerfile) {
 	maintainer 'pablo "kw_z@hotmail.com"'
 	copyFile 'cuentas.jar', '/opt/cuentas.jar'
 
-	exposePort 8082
+	exposePort 8080
 	entryPoint 'java', "-Djava.awt.headless=true", "-Xms256m", "-Xmx256m", '-jar', '/opt/cuentas.jar'
 }
 

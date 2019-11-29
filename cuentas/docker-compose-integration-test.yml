@@ -3,7 +3,7 @@ services:
   app:
     build: docker/test/app
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.11;databaseName=cuentaspruebas
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.8;databaseName=cuentaspruebas
       - SPRING_DATASOURCE_USERNAME=cuentasp
       - SPRING_DATASOURCE_PASSWORD=3124Password
       - SPRING_JPA_SHOW_SQL=true
@@ -12,4 +12,4 @@ services:
       - ./:/usr/src/app
       # Montamos nuestro cache local de Gradle, para evitar descargar todo cada vez que construyamos
       - ~/.gradle/:/root/.gradle
-    command: ./gradlew clean test jacocoTestReport asciidoctor --no-daemon
+    command: ./gradlew clean test jacocoTestReport asciidoctor #--no-daemon

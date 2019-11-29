@@ -5,6 +5,7 @@ GO
 CREATE TABLE Usuarios(
     Id INT NOT NULL IDENTITY(1,1),
     NombreCompleto VARCHAR(300) NULL,
+    EmpresaId INT NOT NULL,
     UserName VARCHAR(10) NULL,
     Pwd VARCHAR(300) NULL,
     AuthToken VARCHAR(40) NULL,
@@ -60,7 +61,7 @@ INSERT INTO Roles (Nombre) VALUES ('Administradores')
 
 GO
 
-INSERT INTO Usuarios (NombreCompleto, UserName, Pwd, RolId, tipo, CorreoElectronico, AuthToken, TokenExpires)
-SELECT 'Administrador', 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', Id, 5, 'kw_z@hotmail.com',
+INSERT INTO Usuarios (NombreCompleto, EmpresaId, UserName, Pwd, RolId, tipo, CorreoElectronico, AuthToken, TokenExpires)
+SELECT 'Administrador', 1, 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', Id, 5, 'kw_z@hotmail.com',
 '00000000-0000-0000-0000-000000000000', '2030-12-31 00:00:00.000' FROM Roles
 WHERE Nombre = 'Administradores'

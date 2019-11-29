@@ -1,4 +1,4 @@
-package com.pablo.cuentas.util;
+package com.pablo.empresas.util;
 
 import java.security.MessageDigest;
 import java.text.ParseException;
@@ -64,5 +64,19 @@ public class Util {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(fecha);
         return calendar;
+    }
+
+    public static Calendar getUsDate(String date) throws ParseException {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Date fecha = sdf.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(fecha);
+        return calendar;
+    }
+
+    public static String getUsDate(Date date) throws ParseException {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String fecha = sdf.format(date);
+        return fecha;
     }
 }

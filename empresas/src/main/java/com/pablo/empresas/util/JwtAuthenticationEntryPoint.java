@@ -1,4 +1,4 @@
-package com.pablo.cuentas.util;
+package com.pablo.empresas.util;
 
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;

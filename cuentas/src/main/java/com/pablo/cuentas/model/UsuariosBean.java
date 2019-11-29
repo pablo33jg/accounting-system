@@ -21,6 +21,8 @@ public class UsuariosBean {
 
     private Integer rolId;
 
+    private Integer empresaId;
+
     private Integer tipo;
 
     private Integer creadoPorId;

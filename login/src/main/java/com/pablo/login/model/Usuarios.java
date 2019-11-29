@@ -33,6 +33,10 @@ public class Usuarios {
     @Size(min = 4, max = 200)
     private String nombre;
 
+    @Column(name = "Empresaid")
+    @NotNull
+    private Integer empresaId;
+
     @Column(name = "Username")
     @NotNull
     @Size(min = 4, max = 10)
