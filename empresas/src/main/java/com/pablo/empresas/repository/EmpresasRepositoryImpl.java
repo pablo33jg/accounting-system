@@ -2,7 +2,7 @@ package com.pablo.empresas.repository;
 
 import com.pablo.empresas.model.Empresas;
 import com.pablo.empresas.util.FiltroWrapper;
-import com.pablo.empresas.util.SqlBuilder;
+import com.pablo.empresas.util.SqlFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.persistence.EntityManager;
@@ -13,7 +13,7 @@ import java.util.List;
 public class EmpresasRepositoryImpl implements CustomRepository<Empresas> {
 
     @Autowired
-    SqlBuilder sqlBuilder;
+    SqlFactory sqlFactory;
 
     @PersistenceContext
     EntityManager em;
@@ -21,11 +21,11 @@ public class EmpresasRepositoryImpl implements CustomRepository<Empresas> {
     @Override
     public List<Empresas> findPage(FiltroWrapper filtros) throws NoSuchFieldException, ClassNotFoundException {
         String queryString = "FROM Empresas empresas";
-        sqlBuilder.filtroWrapper = filtros;
-        sqlBuilder.clase = Empresas.class.getName();
-        queryString += sqlBuilder.where() + sqlBuilder.order();//System.out.println(queryString);
+        sqlFactory.filtroWrapper = filtros;
+        sqlFactory.clase = Empresas.class.getName();
+        queryString += sqlFactory.where() + sqlFactory.order();//System.out.println(queryString);
         Query query = em.createQuery(queryString);
-        sqlBuilder.setParametersWhere(query);
+        sqlFactory.setParametersWhere(query);
         query.setFirstResult( (filtros.getPage() - 1) * filtros.getSize() );
         query.setMaxResults(filtros.getSize());
         return (List<Empresas>)query.getResultList();
@@ -34,11 +34,11 @@ public class EmpresasRepositoryImpl implements CustomRepository<Empresas> {
     @Override
     public Long countAll(FiltroWrapper filtros) throws ClassNotFoundException, NoSuchFieldException {
         String queryString = "SELECT count(empresas) FROM Empresas empresas";
-        sqlBuilder.filtroWrapper = filtros;
-        sqlBuilder.clase = Empresas.class.getName();
-        queryString += sqlBuilder.where();//System.out.println(queryString);
+        sqlFactory.filtroWrapper = filtros;
+        sqlFactory.clase = Empresas.class.getName();
+        queryString += sqlFactory.where();//System.out.println(queryString);
         Query query = em.createQuery(queryString);
-        sqlBuilder.setParametersWhere(query);
+        sqlFactory.setParametersWhere(query);
         return (Long)query.getSingleResult();
     }
 }

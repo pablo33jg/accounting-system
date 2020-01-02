@@ -10,7 +10,6 @@ import com.pablo.empresas.service.UtilService;
 import com.pablo.empresas.util.Filtro;
 import com.pablo.empresas.util.FiltroWrapper;
 import com.pablo.empresas.util.JwtTokenUtil;
-import com.pablo.empresas.util.Util;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -185,21 +184,23 @@ public class EmpresasControllerTests {
         ArrayList<Filtro> filtros = new ArrayList<>();
         filtros.add(Filtro.builder()
                 .name("nombre")
-                .value("prueba2")
                 .type("contains")
                 .filter("prueba2")
+                .filterType("text")
                 .build());
         filtros.add(Filtro.builder()
                 .name("tipoPersona")
                 .type("equals")
                 .filter("2")
+                .filterType("number")
                 .build());
-        String calendar = Util.getUsDate(utilDao.getCurrentDate().getTime());
+        /*String calendar = Util.getUsDate(utilDao.getCurrentDate().getTime());
         filtros.add(Filtro.builder()
                 .name("fechaCreacion")
                 .type("equals")
-                .filter(calendar)
-                .build());
+                .dateFrom(calendar)
+                .filterType("date")
+                .build());*/
         FiltroWrapper wrapper = FiltroWrapper.builder()
                 .page(1)
                 .size(10)
@@ -226,9 +227,9 @@ public class EmpresasControllerTests {
         ArrayList<Filtro> filtros = new ArrayList<>();
         filtros.add(Filtro.builder()
                 .name("nombre")
-                .value("prueba2")
                 .type("contains")
                 .filter("prueba2")
+                .filterType("text")
                 .build());
         FiltroWrapper wrapper = FiltroWrapper.builder()
                 .page(1)

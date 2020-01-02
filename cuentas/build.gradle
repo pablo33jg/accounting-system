@@ -66,8 +66,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 
-	compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
-	compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')
+	//compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
+	//compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')
 
 	implementation 'org.flywaydb:flyway-core'
 	compileOnly 'org.projectlombok:lombok'
@@ -78,12 +78,12 @@ dependencies {
 
 	//testCompile('org.springframework.cloud:spring-cloud-contract-wiremock')
 	testCompile('org.springframework.restdocs:spring-restdocs-mockmvc')
-	testCompile('org.springframework.cloud:spring-cloud-starter-netflix-ribbon')
+	//testCompile('org.springframework.cloud:spring-cloud-starter-netflix-ribbon')
 
 	implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
 
-	compile('org.springframework.cloud:spring-cloud-starter-sleuth')
-	compile "org.springframework.cloud:spring-cloud-starter-zipkin"
+	//compile('org.springframework.cloud:spring-cloud-starter-sleuth')
+	//compile "org.springframework.cloud:spring-cloud-starter-zipkin"
 
 	implementation 'io.jsonwebtoken:jjwt:0.9.1'
 }

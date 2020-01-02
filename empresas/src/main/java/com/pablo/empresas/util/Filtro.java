@@ -1,13 +1,13 @@
 package com.pablo.empresas.util;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Tolerate;
 
-import javax.validation.constraints.NotNull;
+import java.text.ParseException;
 import java.util.Calendar;
+import java.util.List;
 
 @Builder
 @Getter
@@ -17,43 +17,52 @@ public class Filtro {
     @Tolerate
     public Filtro(){}
 
-    @NotNull
     private String name;
-    @NotNull
     private String filter;
-    @JsonIgnore
-    private Double doubleValue;
-    @JsonIgnore
-    private Long longValue;
-    @JsonIgnore
-    private Boolean booleanValue;
-    @JsonIgnore
-    private Calendar calendarValue;
-    @JsonIgnore
-    private Integer integerValue;
-    @JsonIgnore
-    private String value;
-    @JsonIgnore
+    private String filterTo;
+    private String dateTo;
+    private String dateFrom;
     private String filterType;
-    @NotNull
     private String type;
+    private String operator;
+    private List<Filtro> condiciones;
 
-    public void calculateValues(){
-        value = filter;
-        try{
-            longValue = Long.parseLong(filter);
-        }catch(Exception e){}
-        try{
-            doubleValue = Double.valueOf(filter);
-        }catch(Exception e){}
-        try{
-            booleanValue = Boolean.valueOf(filter);
-        }catch(Exception e){}
-        try{
-            calendarValue = Util.getUsDate(filter);
-        }catch(Exception e){}
-        try{
-            integerValue = Integer.valueOf(filter);
-        }catch(Exception e){}
+    public Double getDouble(String value) {
+        try {
+            return Double.valueOf(value);
+        } catch (Exception e) {
+        }
+        return null;
+    }
+
+    public Long getLong(String value) {
+        try {
+            return Long.valueOf(value);
+        } catch (Exception e) {
+        }
+        return null;
+    }
+
+    public Boolean getBoolean(String value) {
+        try {
+            return Boolean.valueOf(value);
+        } catch (Exception e) {
+        }
+        return null;
+    }
+
+    public Integer getInteger(String value) {
+        try {
+            return Integer.valueOf(value);
+        } catch (Exception e) {
+        }
+        return null;
+    }
+
+    public Calendar getCalendar(String value){
+        try {
+            return Util.getUsDate(value);
+        } catch (ParseException e) {}
+        return null;
     }
 }

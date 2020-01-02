@@ -130,7 +130,35 @@ public class CuentasControllerTest {
         ).andExpect(status().isCreated());
 
         cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
-        }
+    }
+
+    @Test
+    public void updateCuentas() throws Exception{
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100500")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100100000")
+                .nombre("Cuenta detalle d")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        cuentas = cuentasService.save(cuentas);
+        cuentas.setNombre("Cuenta Actualizada");
+
+        String json = objectMapper.writeValueAsString(cuentas);
+
+        mockMvc.perform(
+                put("/v1/cuentas/")
+                        .contentType(APPLICATION_JSON)
+                        .content(json)
+                        .header("authToken", token)
+        ).andExpect(status().isOk());
+
+        cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
+    }
 
     @Test
     public void shouldFaildWhenIsDuplicated() throws Exception{
