@@ -96,5 +96,4 @@ public class Cuentas {
 
     @Column(name = "Fechaactualizacion")
     private Calendar fechaActualizacion;
-
 }
