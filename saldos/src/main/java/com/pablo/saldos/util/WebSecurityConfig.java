@@ -1,6 +1,6 @@
 package com.pablo.saldos.util;
 
-import com.pablo.cuentas.filter.CuentasFilter;
+import com.pablo.saldos.filter.CuentasFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -62,6 +62,6 @@ INSERT INTO Roles (Nombre) VALUES ('Administradores')
 GO
 
 INSERT INTO Usuarios (NombreCompleto, EmpresaId, UserName, Pwd, RolId, tipo, CorreoElectronico, AuthToken, TokenExpires)
-SELECT 'Administrador', 1, 'admin', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', Id, 5, 'kw_z@hotmail.com',
+SELECT 'Administrador', 1, 'admin', '$2a$10$ylLj0VXgrX0dgpDwrlnXCu5ODZM2wMa7DChNoNTAyK6GjxVAK4P9S', Id, 5, 'kw_z@hotmail.com',
 '00000000-0000-0000-0000-000000000000', '2030-12-31 00:00:00.000' FROM Roles
 WHERE Nombre = 'Administradores'

@@ -4,7 +4,6 @@ import com.pablo.saldos.model.CuentasBean;
 import com.pablo.saldos.model.Saldos;
 import com.pablo.saldos.model.SaldosPk;
 import com.pablo.saldos.repository.SaldosRepository;
-import org.hibernate.cfg.EJB3DTDEntityResolver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +16,9 @@ public class SaldosService {
 
     @Autowired
     SaldosRepository saldosRepository;
+
+    @Autowired
+    CuentasRemoteCliente cuentasRemoteCliente;
 
     private Saldos exists(String cuenta, Integer ejercicio, Integer periodo){
         return saldosRepository.findById(SaldosPk.builder().cuenta(cuenta).ejercicio(ejercicio).periodo(periodo).build())
@@ -37,13 +39,15 @@ public class SaldosService {
         return saldosRepository.save(saldos);
     }
 
-    public Saldos update(CuentasBean cuenta, Integer ejercicio, Integer periodo, Double importe, Boolean esCargo){
-        Saldos saldos = exists(cuenta.getCuenta(), ejercicio, periodo);
+    public void update(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo, Double importe, Boolean esCargo, String authToken){
+        CuentasBean cuentas = cuentasRemoteCliente.getByCuenta(cuenta, empresaId, authToken);
+        Saldos saldos = exists(cuenta, ejercicio, periodo);
         if(esCargo)
             saldos.setCargo(saldos.getCargo() + importe);
         else
             saldos.setAbono(saldos.getAbono() + importe);
-        return saldos;
+        if(!cuentas.getEsInicial())
+            update(cuentas.getCuentaPadre(), empresaId, ejercicio, periodo, importe, esCargo, authToken);
     }
 
     public List<Saldos> findByEjercicio(String cuenta, Integer ejercicio){
