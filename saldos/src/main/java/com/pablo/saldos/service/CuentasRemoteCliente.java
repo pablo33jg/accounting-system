@@ -24,4 +24,11 @@ public interface CuentasRemoteCliente {
     void deleteCuentas(@PathVariable("cuenta") String cuenta,
                        @RequestParam("empresaId")Integer empresaId,
                        @RequestHeader("authToken")String authToken);
+
+    @GetMapping("/v1/cuentas/{cuenta}")
+    CuentasBean findByCuentaId(
+            @PathVariable("cuenta")String cuenta,
+            @RequestParam("empresaId")Integer empresaId,
+            @RequestHeader("authToken")String authToken
+    );
 }

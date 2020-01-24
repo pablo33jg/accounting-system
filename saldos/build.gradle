@@ -1,8 +1,29 @@
+buildscript {
+	ext {
+		springBootVersion = '2.2.1.RELEASE'
+	}
+	repositories {
+		jcenter()
+		mavenCentral()
+	}
+	dependencies {
+		classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+		classpath 'com.bmuschko:gradle-docker-plugin:3.5.0'
+		classpath("org.asciidoctor:asciidoctor-gradle-plugin:1.5.3")
+	}
+}
+
 plugins {
 	id 'org.springframework.boot' version '2.2.2.RELEASE'
 	id 'io.spring.dependency-management' version '1.0.8.RELEASE'
 	id 'java'
 }
+
+apply plugin: 'org.springframework.boot'
+apply plugin: 'jacoco'
+apply plugin: 'org.asciidoctor.convert'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: com.bmuschko.gradle.docker.DockerRemoteApiPlugin
 
 group = 'com.pablo'
 version = '0.0.1-SNAPSHOT'
@@ -20,10 +41,12 @@ configurations {
 
 repositories {
 	mavenCentral()
+	jcenter()
 }
 
 ext {
 	set('springCloudVersion', "Hoxton.SR1")
+	springBootAdminVersion = '2.0.2'
 }
 
 dependencies {
@@ -31,6 +54,7 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
+	runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
 	implementation 'org.flywaydb:flyway-core'
 	implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
 	compileOnly 'org.projectlombok:lombok'
@@ -38,12 +62,17 @@ dependencies {
 	runtimeOnly 'mysql:mysql-connector-java'
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation('org.springframework.boot:spring-boot-starter-test') {
-		exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+		//exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
 	}
+	testCompile('org.springframework.restdocs:spring-restdocs-mockmvc')
+
+	testCompile('org.springframework.restdocs:spring-restdocs-mockmvc')
+	implementation 'io.jsonwebtoken:jjwt:0.9.1'
 }
 
 dependencyManagement {
 	imports {
+		mavenBom "de.codecentric:spring-boot-admin-dependencies:${springBootAdminVersion}"
 		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
 	}
 }
@@ -51,3 +80,37 @@ dependencyManagement {
 test {
 	useJUnitPlatform()
 }
+
+asciidoctor {
+	sourceDir 'src/main/asciidoc'
+	attributes 	'snippets': file('build/snippets'),
+			'toc': 'left'
+}
+
+bootJar {
+	baseName('saldos')
+	version('')
+}
+
+task createDockerfile(type: com.bmuschko.gradle.docker.tasks.image.Dockerfile) {
+	destFile = project.file('build/libs/Dockerfile')
+	from 'openjdk:11.0-jdk'
+	maintainer 'pablo "kw_z@hotmail.com"'
+	copyFile 'saldos.jar', '/opt/saldos.jar'
+
+	exposePort 8080
+	entryPoint 'java', "-Djava.awt.headless=true", "-Xms256m", "-Xmx256m", '-jar', '/opt/saldos.jar'
+}
+
+task buildImage(type: com.bmuschko.gradle.docker.tasks.image.DockerBuildImage) {
+	dependsOn createDockerfile
+	inputDir = createDockerfile.destFile.parentFile
+	tag = 'pablo32/saldos:' + project.version.toLowerCase()
+}
+
+task pushImage(type: com.bmuschko.gradle.docker.tasks.image.DockerPushImage) {
+	dependsOn buildImage
+	imageName = buildImage.tag
+}
+
+createDockerfile.dependsOn bootJar

@@ -22,7 +22,7 @@ public class SaldosService {
 
     private Saldos exists(String cuenta, Integer ejercicio, Integer periodo){
         return saldosRepository.findById(SaldosPk.builder().cuenta(cuenta).ejercicio(ejercicio).periodo(periodo).build())
-                .orElse(create(cuenta, ejercicio, periodo));
+                .orElseGet(() -> create(cuenta, ejercicio, periodo));
     }
 
     private Saldos create(String cuenta, Integer ejercicio, Integer periodo){
@@ -60,5 +60,9 @@ public class SaldosService {
 
     public List<Saldos> findByEjercicioAndPeriodo(Integer ejercicio, Integer periodo){
         return saldosRepository.findByEjercicioPeriodo(ejercicio, periodo);
+    }
+
+    public CuentasBean findCuenta(String cuenta, Integer empresaId, String authToken){
+        return cuentasRemoteCliente.findByCuentaId(cuenta, empresaId, authToken);
     }
 }

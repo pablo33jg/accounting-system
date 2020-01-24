@@ -81,14 +81,15 @@ public class LoginController {
     }
 
     @PostMapping("login")
-    public JwtResponse login(
+    public String login(
             @RequestBody Usuarios usuarios,
             @RequestParam("pwd") String password
     ){
         authenticate(usuarios.getUserName(), password);
         final Usuarios userDetails = usuariosService.findByUserName(usuarios.getUserName());
         final String token = jwtTokenUtil.generateToken(userDetails);
-        return JwtResponse.builder().token(token).build();
+        return token;
+        //return JwtResponse.builder().token(token).build();
     }
 
     private void authenticate(String userName, String password){
