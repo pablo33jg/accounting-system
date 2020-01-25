@@ -7,7 +7,7 @@ import feign.Body;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-@FeignClient(name = "cuentas-service", configuration = CuentasRemoteConfig.class, url = "http://localhost:8765/cuentas-service/")
+@FeignClient(name = "cuentas-service", configuration = CuentasRemoteConfig.class, url = "http://localhost:8082/")
 public interface CuentasRemoteCliente {
 
     @RequestMapping(method = RequestMethod.GET, value = "/v1/cuentas/{cuenta}")

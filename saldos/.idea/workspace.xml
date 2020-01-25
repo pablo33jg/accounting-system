@@ -2,13 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="bc8cec4d-8db8-4328-bb2e-1a37c0d49e29" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/repository/UtilDao.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/repository/UtilDaoCustom.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/repository/UtilDaoImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/UtilService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/bootstrap.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/pablo/saldos/controllerTests/SaldosControllerTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/controller/ErrorHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V1__Schema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cuentas/src/main/java/com/pablo/cuentas/controller/ErrorHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cuentas/src/main/java/com/pablo/cuentas/controller/ErrorHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cuentas/src/main/resources/db/migration/V1__Schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../cuentas/src/main/resources/db/migration/V1__Schema.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileContent/fileContent.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileContent/fileContent.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.lock" afterDir="false" />
@@ -17,7 +14,6 @@
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/build/libs/service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/build/libs/service.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/market" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/market" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../login/src/main/java/com/pablo/login/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../login/src/main/java/com/pablo/login/controller/LoginController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileContent/fileContent.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileContent/fileContent.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.lock" afterDir="false" />
@@ -26,14 +22,9 @@
       <change beforePath="$PROJECT_DIR$/../monitor/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../monitor/build/libs/service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/build/libs/service.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/SaldosApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/SaldosApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/controller/SaldosController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/controller/SaldosController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/model/Saldos.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/model/Saldos.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/CuentasRemoteCliente.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/CuentasRemoteCliente.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/LoginRemoteCliente.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/LoginRemoteCliente.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/SaldosService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/SaldosService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/pablo/saldos/controllerTests/SaldosControllerTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/pablo/saldos/controllerTests/SaldosControllerTests.java" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -189,16 +180,5 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/com/pablo/saldos/controllerTests/SaldosControllerTests.java</url>
-          <line>133</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

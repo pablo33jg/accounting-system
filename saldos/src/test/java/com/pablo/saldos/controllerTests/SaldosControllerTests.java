@@ -11,6 +11,7 @@ import com.pablo.saldos.util.FiltroWrapper;
 import com.pablo.saldos.util.JwtTokenUtil;
 import com.pablo.saldos.SaldosApplication;
 import com.pablo.saldos.model.Saldos;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -60,12 +61,13 @@ public class SaldosControllerTests {
     private UsuariosBean usuario;
     private String authToken;
     private final String pwd = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
+    private List<CuentasBean> cuentasList;
 
     @Before
     public void init() throws Exception{
         usuario = UsuariosBean.builder().userName("admin").empresaId(1).build();
         authToken = "Bearer " + loginRemoteCliente.login(pwd, usuario);
-        List<CuentasBean> cuentasList = new ArrayList<>();
+        cuentasList = new ArrayList<>();
         CuentasBean cuentas = CuentasBean.builder()
                 .cuenta("100000000")
                 .empresaId(usuario.getEmpresaId())
@@ -119,6 +121,11 @@ public class SaldosControllerTests {
         cuentasList.add(cuentas);
     }
 
+    @After
+    public void terminate() throws Exception{
+        cuentasList.stream().forEach(c -> cuentasRemoteCliente.deleteCuentas(c.getCuenta(), c.getEmpresaId(), authToken));
+    }
+
     @Test
     public void shouldGetCuenta() throws Exception{
         CuentasBean cuentas = CuentasBean.builder()
@@ -137,6 +144,13 @@ public class SaldosControllerTests {
                 get("/v1/saldos/900000000/cuenta?empresaId=" + usuario.getEmpresaId())
                         .contentType(APPLICATION_JSON)
                         .header("authToken", authToken)
-        ).andExpect(status().isOk());
+        ).andExpect(status().isOk())
+        .andExpect(jsonPath("cuenta").value(cuentas.getCuenta()));
+        cuentasRemoteCliente.deleteCuentas(cuentas.getCuenta(), cuentas.getEmpresaId(), authToken);
     }
+
+    /*@Test
+    public void shouldAddSAldos()throws Exception{
+
+    }*/
 }

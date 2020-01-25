@@ -26,6 +26,10 @@ public class Saldos {
     private String cuenta;
 
     @Id
+    @Column(name = "Empresaid")
+    private Integer empresaId;
+
+    @Id
     @Column(name = "Ejercicio")
     private Integer ejercicio;
 
