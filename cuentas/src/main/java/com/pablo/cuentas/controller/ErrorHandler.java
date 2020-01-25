@@ -2,6 +2,7 @@ package com.pablo.cuentas.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pablo.cuentas.exception.DuplicatedEntityException;
+import com.pablo.cuentas.exception.HasSubLevelsException;
 import com.pablo.cuentas.exception.InvalidRequestException;
 import com.pablo.cuentas.exception.UnauthorizedException;
 import io.jsonwebtoken.MalformedJwtException;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.HashMap;
+import java.util.Map;
 
 @RestControllerAdvice
 public class ErrorHandler {
@@ -41,5 +43,12 @@ public class ErrorHandler {
     @ExceptionHandler(DuplicatedEntityException.class)
     public HttpEntity isDuplicatedEntityException(DuplicatedEntityException e){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+    }
+
+    @ExceptionHandler(HasSubLevelsException.class)
+    public HttpEntity hasSubLevelException(HasSubLevelsException e){
+        Map<String, Object> body = new HashMap<>();
+        body.put("message", e.getMessage());
+        return ResponseEntity.status(HttpStatus.FAILED_DEPENDENCY).body(body);
     }
 }

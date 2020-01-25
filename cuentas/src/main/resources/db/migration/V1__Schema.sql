@@ -16,7 +16,7 @@ CREATE TABLE Cuentas(
     FechaCreacion DATETIME NULL,
     ActualizadoPorId INT NULL,
     FechaActualizacion DATETIME NULL,
-    CONSTRAINT [PK_RolesDetalles] PRIMARY KEY CLUSTERED(
+    CONSTRAINT [PK_Cuentas] PRIMARY KEY CLUSTERED(
         [Cuenta] ASC,
         [EmpresaId] ASC
     )
