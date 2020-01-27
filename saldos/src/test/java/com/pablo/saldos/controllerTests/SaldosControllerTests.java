@@ -24,9 +24,13 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.util.MultiValueMap;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
@@ -35,6 +39,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.junit.Assert.*;
 
 @RunWith(SpringRunner.class)
 @ContextConfiguration(classes = SaldosApplication.class)
@@ -123,7 +128,24 @@ public class SaldosControllerTests {
 
     @After
     public void terminate() throws Exception{
-        cuentasList.stream().forEach(c -> cuentasRemoteCliente.deleteCuentas(c.getCuenta(), c.getEmpresaId(), authToken));
+        cuentasList.stream()
+                .filter(c -> c.getEsDetalle())
+                .forEach(c -> cuentasRemoteCliente.deleteCuentas(c.getCuenta(), c.getEmpresaId(), authToken));
+
+        cuentasList = cuentasList.stream()
+                .filter(c -> !c.getEsDetalle())
+                .collect(Collectors.toList());
+
+        cuentasList.stream()
+                .filter(c -> c.getCuentaPadre() != null && !c.getCuentaPadre().equals(""))
+                .forEach(c -> cuentasRemoteCliente.deleteCuentas(c.getCuenta(), c.getEmpresaId(), authToken));
+
+        cuentasList = cuentasList.stream()
+                .filter(c -> c.getCuentaPadre() == null || c.getCuentaPadre().equals(""))
+                .collect(Collectors.toList());
+
+        cuentasList.stream()
+                .forEach(c -> cuentasRemoteCliente.deleteCuentas(c.getCuenta(), c.getEmpresaId(), authToken));
     }
 
     @Test
@@ -149,8 +171,33 @@ public class SaldosControllerTests {
         cuentasRemoteCliente.deleteCuentas(cuentas.getCuenta(), cuentas.getEmpresaId(), authToken);
     }
 
-    /*@Test
-    public void shouldAddSAldos()throws Exception{
+    @Test
+    public void shouldAddSaldos()throws Exception{
+        String cuenta = "100001001";
+        Integer ejercicio = Calendar.getInstance().get(Calendar.YEAR);
+        Integer periodo = Calendar.getInstance().get(Calendar.MONTH) + 1;
+        mockMvc.perform(
+                get("/v1/saldos/100001001")
+                .header("authToken", authToken)
+                .contentType(APPLICATION_JSON)
+                .param("empresaId", usuario.getEmpresaId().toString())
+                .param("ejercicio", String.valueOf(ejercicio))
+                .param("periodo", String.valueOf(periodo))
+                .param("importe", String.valueOf(200d))
+                .param("esCargo", String.valueOf(false))
+        ).andExpect(status().isOk());
 
-    }*/
+        Saldos saldos = saldosService.findByEjercicioPeriodo("100001001", usuario.getEmpresaId(), ejercicio, periodo);
+        assertEquals(saldos.getAbono(), Double.valueOf(200));
+        saldos = saldosService.findByEjercicioPeriodo("100000000", usuario.getEmpresaId(), ejercicio, periodo);
+        assertEquals(saldos.getAbono(), Double.valueOf(200));
+
+        cuentasList.stream().forEach(s -> {
+            try{
+                saldosService.delete(s.getCuenta(), usuario.getEmpresaId(), ejercicio, periodo);
+            }catch(Exception e){
+
+            }
+        });
+    }
 }

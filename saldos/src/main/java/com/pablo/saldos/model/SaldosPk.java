@@ -15,4 +15,5 @@ public class SaldosPk implements Serializable {
     private Integer ejercicio;
     private Integer periodo;
     private String cuenta;
+    private Integer empresaId;
 }

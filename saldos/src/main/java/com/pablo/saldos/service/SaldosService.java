@@ -20,14 +20,15 @@ public class SaldosService {
     @Autowired
     CuentasRemoteCliente cuentasRemoteCliente;
 
-    private Saldos exists(String cuenta, Integer ejercicio, Integer periodo){
-        return saldosRepository.findById(SaldosPk.builder().cuenta(cuenta).ejercicio(ejercicio).periodo(periodo).build())
-                .orElseGet(() -> create(cuenta, ejercicio, periodo));
+    private Saldos exists(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo){
+        return saldosRepository.findById(SaldosPk.builder().cuenta(cuenta).empresaId(empresaId).ejercicio(ejercicio).periodo(periodo).build())
+                .orElseGet(() -> create(cuenta, empresaId, ejercicio, periodo));
     }
 
-    private Saldos create(String cuenta, Integer ejercicio, Integer periodo){
+    private Saldos create(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo){
         Saldos saldos = Saldos.builder()
                 .cuenta(cuenta)
+                .empresaId(empresaId)
                 .ejercicio(ejercicio)
                 .periodo(periodo)
                 .cargo(0d)
@@ -41,7 +42,7 @@ public class SaldosService {
 
     public void update(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo, Double importe, Boolean esCargo, String authToken){
         CuentasBean cuentas = cuentasRemoteCliente.getByCuenta(cuenta, empresaId, authToken);
-        Saldos saldos = exists(cuenta, ejercicio, periodo);
+        Saldos saldos = exists(cuenta, empresaId, ejercicio, periodo);
         if(esCargo)
             saldos.setCargo(saldos.getCargo() + importe);
         else
@@ -54,8 +55,8 @@ public class SaldosService {
         return saldosRepository.findByEjercicio(cuenta, ejercicio);
     }
 
-    public Saldos findByEjercicioPeriodo(String cuenta, Integer ejercicio, Integer periodo){
-        return exists(cuenta, ejercicio, periodo);
+    public Saldos findByEjercicioPeriodo(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo){
+        return exists(cuenta, empresaId, ejercicio, periodo);
     }
 
     public List<Saldos> findByEjercicioAndPeriodo(Integer ejercicio, Integer periodo){
@@ -64,5 +65,14 @@ public class SaldosService {
 
     public CuentasBean findCuenta(String cuenta, Integer empresaId, String authToken){
         return cuentasRemoteCliente.findByCuentaId(cuenta, empresaId, authToken);
+    }
+
+    public void delete(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo){
+        saldosRepository.deleteById(SaldosPk.builder()
+                .cuenta(cuenta)
+                .empresaId(empresaId)
+                .ejercicio(ejercicio)
+                .periodo(periodo)
+                .build());
     }
 }
