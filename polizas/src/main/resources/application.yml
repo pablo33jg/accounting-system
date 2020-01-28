@@ -1,0 +1,50 @@
+server.port: 8082
+management.port: 8083
+
+instance.id: ${random.value}
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://127.0.0.1:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    leaseRenewalIntervalInSeconds: 1
+    leaseExpirationDurationInSeconds: 2
+    metadata-map:
+      instanceId: ${instance.id}
+
+ribbon:
+  eureka:
+    enabled: true
+
+spring.boot.admin.client.url: "http://localhost:8080"
+
+management:
+  security:
+    enabled: false
+  endpoints.web.exposure.include: "*"
+
+security:
+  basic:
+    enabled: false
+
+hystrix.command.default.execution.timeout.enabled: false
+
+spring.main.allow-bean-definition-overriding: true
+
+spring.aop.proxy-target-class: true
+spring.datasource:
+  driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  url: jdbc:sqlserver://localhost;databaseName=saldos
+  username: saldosu
+  password: 3124ep5S1
+
+  hibernate:
+    dialect: org.hibernate.dialect.SQLServer2012Dialect
+    show_sql: false
+seconds-expire: 43200
+environment: prod
+#logging.pattern.console:
+jwt.secret: pablo
