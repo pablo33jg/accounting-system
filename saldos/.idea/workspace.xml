@@ -2,11 +2,6 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="bc8cec4d-8db8-4328-bb2e-1a37c0d49e29" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasPk.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/v1_Polizas_Schema.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/stale_outputs_checked" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cuentas/src/main/java/com/pablo/cuentas/model/CuentasPk.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cuentas/src/main/java/com/pablo/cuentas/model/CuentasPk.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileContent/fileContent.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileContent/fileContent.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.lock" afterDir="false" />
@@ -22,10 +17,17 @@
       <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/taskHistory/taskHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/taskHistory/taskHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../monitor/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../monitor/build/libs/service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/build/libs/service.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas.zip" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas.zip" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasPk.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/bootstrap.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/bootstrap.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/V1__schema_polizas.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/V1__schema_polizas.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/v1_Polizas_Schema.sql" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/model/SaldosPk.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/model/SaldosPk.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/SaldosService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/SaldosService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/pablo/saldos/controllerTests/SaldosControllerTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/pablo/saldos/controllerTests/SaldosControllerTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />

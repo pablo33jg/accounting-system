@@ -4,8 +4,11 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Tolerate;
+import org.hibernate.validator.constraints.EAN;
 
 import javax.persistence.*;
+import java.util.Calendar;
+import java.util.List;
 
 @Entity
 @Table(name = "Polizas")
@@ -22,18 +25,16 @@ public class Polizas {
     private Integer empresaId;
 
     @Id
-    @Column(name = "Tipo")
-    private String tipo;
+    @Column(name = "TipoId")
+    private Integer tipoId;
 
     @Id
-    @Column(name = "Numero")
+    @Column(name = "numero")
     private Integer numero;
 
-    @Id
     @Column(name = "Ejercicio")
     private Integer ejercicio;
 
-    @Id
     @Column(name = "Periodo")
     private Integer periodo;
 
@@ -42,4 +43,24 @@ public class Polizas {
 
     @Column(name = "Concepto")
     private String concepto;
+
+    @Column(name = "Fecha")
+    private Calendar fecha;
+
+    @Column(name = "Fechahora")
+    private Calendar fechaHora;
+
+    @Column(name = "Usuarioid")
+    private Integer usuarioId;
+
+    @Column(name = "Fechamodificacion")
+    private Calendar fechaModificacion;
+
+    @OneToMany(targetEntity = PolizasDetalles.class)
+    @JoinColumns({
+            @JoinColumn(name = "Empresaid", referencedColumnName = "Emrpesaid", insertable = false, updatable = false),
+            @JoinColumn(name = "Tipoid", referencedColumnName = "Tipoid", insertable = false, updatable = false),
+            @JoinColumn(name = "Numero", referencedColumnName = "Numero", insertable = false, updatable = false)
+    })
+    private List<PolizasDetalles> polizasDetalles;
 }

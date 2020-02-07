@@ -1,5 +1,5 @@
-server.port: 8082
-management.port: 8083
+server.port: 8086
+management.port: 8087
 
 instance.id: ${random.value}
 
@@ -37,9 +37,9 @@ spring.main.allow-bean-definition-overriding: true
 spring.aop.proxy-target-class: true
 spring.datasource:
   driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
-  url: jdbc:sqlserver://localhost;databaseName=saldos
-  username: saldosu
-  password: 3124ep5S1
+  url: jdbc:sqlserver://localhost;databaseName=polizas
+  username: polizasu
+  password: 3124ep5P1
 
   hibernate:
     dialect: org.hibernate.dialect.SQLServer2012Dialect

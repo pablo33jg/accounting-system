@@ -10,11 +10,9 @@ import java.io.Serializable;
 @Getter
 public class PolizasPk implements Serializable {
 
-    @Tolerate public PolizasPk(){}
+    @Tolerate PolizasPk(){}
 
     private Integer empresaId;
-    private String tipo;
+    private Integer tipoId;
     private Integer numero;
-    private Integer ejercicio;
-    private Integer periodo;
 }
