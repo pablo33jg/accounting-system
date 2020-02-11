@@ -20,6 +20,15 @@ public class Polizas {
 
     @Tolerate public Polizas(){}
 
+    public PolizasPk getPk(){
+        return PolizasPk.builder()
+                .empresaId(empresaId)
+                .ejercicio(ejercicio)
+                .numero(numero)
+                .periodo(periodo)
+                .tipoId(tipoId).build();
+    }
+
     @Id
     @Column(name = "Empresaid")
     private Integer empresaId;
@@ -56,7 +65,7 @@ public class Polizas {
     @Column(name = "Fechamodificacion")
     private Calendar fechaModificacion;
 
-    @OneToMany(targetEntity = PolizasDetalles.class)
+    @OneToMany(targetEntity = PolizasDetalles.class, fetch = FetchType.LAZY)
     @JoinColumns({
             @JoinColumn(name = "Empresaid", referencedColumnName = "Emrpesaid", insertable = false, updatable = false),
             @JoinColumn(name = "Tipoid", referencedColumnName = "Tipoid", insertable = false, updatable = false),

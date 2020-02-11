@@ -1,11 +1,13 @@
 package com.pablo.polizas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Tolerate;
 
 import javax.persistence.*;
+import java.util.Calendar;
 
 @Entity
 @Table(name = "Polizasdetalles")
@@ -16,6 +18,14 @@ import javax.persistence.*;
 public class PolizasDetalles {
 
     @Tolerate public PolizasDetalles(){}
+
+    public PolizasDetallesPk getPk(){
+        return PolizasDetallesPk.builder()
+                .empresaId(empresaId)
+                .tipoId(tipoId)
+                .numero(numero)
+                .consecutivo(consecutivo).build();
+    }
 
     @Id
     @Column(name = "Empresaid")
@@ -35,6 +45,21 @@ public class PolizasDetalles {
 
     @Column(name = "Ejercicio")
     private Integer ejercicio;
+
+    @Column(name = "Fecha")
+    private Calendar fecha;
+
+    @Column(name = "Poliza")
+    private String poliza;
+
+    @ManyToOne(targetEntity = Polizas.class)
+    @JoinColumns({
+            @JoinColumn(name = "Empresaid", referencedColumnName = "Empresaid", insertable = false, updatable = false),
+            @JoinColumn(name = "Tipoid", referencedColumnName = "Tipoid", insertable = false, updatable = false),
+            @JoinColumn(name = "Numero", referencedColumnName = "Numer", insertable = false, updatable = false)
+    })
+    @JsonIgnore
+    private Polizas polizaId;
 
     @Column(name = "Periodo")
     private Integer periodo;

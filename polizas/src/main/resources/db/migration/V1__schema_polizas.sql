@@ -13,7 +13,9 @@ CREATE TABLE Polizas(
     CONSTRAINT [PK_Polizas] PRIMARY KEY CLUSTERED(
         [EmpresaId] ASC,
         [Tipo] ASC,
-        [Numero] ASC
+        [Numero] ASC,
+        [Ejercicio] ASC,
+        [Periodo] ASC
     )
 );
 
@@ -33,6 +35,8 @@ CREATE TABLE PolizasDetalles(
         [EmpresaId] ASC,
         [Tipo] ASC,
         [Numero] ASC,
+        [Ejercicio] ASC,
+        [Periodo] ASC,
         [Consecutivo] ASC
     )
 )
