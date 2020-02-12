@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Tolerate;
 import org.hibernate.validator.constraints.EAN;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 import javax.persistence.*;
 import java.util.Calendar;
@@ -34,16 +35,18 @@ public class Polizas {
     private Integer empresaId;
 
     @Id
-    @Column(name = "TipoId")
+    @Column(name = "Tipoid")
     private Integer tipoId;
 
     @Id
     @Column(name = "numero")
     private Integer numero;
 
+    @Id
     @Column(name = "Ejercicio")
     private Integer ejercicio;
 
+    @Id
     @Column(name = "Periodo")
     private Integer periodo;
 
@@ -67,9 +70,11 @@ public class Polizas {
 
     @OneToMany(targetEntity = PolizasDetalles.class, fetch = FetchType.LAZY)
     @JoinColumns({
-            @JoinColumn(name = "Empresaid", referencedColumnName = "Emrpesaid", insertable = false, updatable = false),
+            @JoinColumn(name = "Empresaid", referencedColumnName = "Empresaid", insertable = false, updatable = false),
             @JoinColumn(name = "Tipoid", referencedColumnName = "Tipoid", insertable = false, updatable = false),
-            @JoinColumn(name = "Numero", referencedColumnName = "Numero", insertable = false, updatable = false)
+            @JoinColumn(name = "Numero", referencedColumnName = "Numero", insertable = false, updatable = false),
+            @JoinColumn(name = "Ejercicio", referencedColumnName = "Ejercicio", insertable = false, updatable = false),
+            @JoinColumn(name = "Periodo", referencedColumnName = "Periodo", insertable = false, updatable = false)
     })
     private List<PolizasDetalles> polizasDetalles;
 }

@@ -1,6 +1,6 @@
 CREATE TABLE Polizas(
     EmpresaId INT NOT NULL,
-    Tipo INT NOT NULL,
+    TipoId INT NOT NULL,
     Numero INT NOT NULL,
     Ejercicio INT NOT NULL,
     Periodo INT NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE Polizas(
     FechaModificacion DATETIME NOT NULL,
     CONSTRAINT [PK_Polizas] PRIMARY KEY CLUSTERED(
         [EmpresaId] ASC,
-        [Tipo] ASC,
+        [TipoId] ASC,
         [Numero] ASC,
         [Ejercicio] ASC,
         [Periodo] ASC
@@ -33,7 +33,7 @@ CREATE TABLE PolizasDetalles(
     Abono FLOAT NOT NULL,
     CONSTRAINT [PK_PolizasDeatalles] PRIMARY KEY CLUSTERED(
         [EmpresaId] ASC,
-        [Tipo] ASC,
+        [TipoId] ASC,
         [Numero] ASC,
         [Ejercicio] ASC,
         [Periodo] ASC,

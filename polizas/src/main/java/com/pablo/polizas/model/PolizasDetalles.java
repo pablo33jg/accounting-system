@@ -56,7 +56,9 @@ public class PolizasDetalles {
     @JoinColumns({
             @JoinColumn(name = "Empresaid", referencedColumnName = "Empresaid", insertable = false, updatable = false),
             @JoinColumn(name = "Tipoid", referencedColumnName = "Tipoid", insertable = false, updatable = false),
-            @JoinColumn(name = "Numero", referencedColumnName = "Numer", insertable = false, updatable = false)
+            @JoinColumn(name = "Numero", referencedColumnName = "Numero", insertable = false, updatable = false),
+            @JoinColumn(name = "Ejercicio", referencedColumnName = "Ejercicio", insertable = false, updatable = false),
+            @JoinColumn(name = "Periodo", referencedColumnName = "Periodo", insertable = false, updatable = false)
     })
     @JsonIgnore
     private Polizas polizaId;

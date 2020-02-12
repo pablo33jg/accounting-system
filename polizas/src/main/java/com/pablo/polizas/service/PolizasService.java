@@ -2,14 +2,12 @@ package com.pablo.polizas.service;
 
 import com.pablo.polizas.exception.IdEntityNotFoundException;
 import com.pablo.polizas.model.Polizas;
-import com.pablo.polizas.model.PolizasDetalles;
 import com.pablo.polizas.model.PolizasPk;
 import com.pablo.polizas.repository.PolizasRepository;
 import com.pablo.polizas.repository.UtilDao;
 import com.pablo.polizas.util.FiltroWrapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -26,7 +24,7 @@ public class PolizasService {
     PolizasRepository polizasRepository;
 
     @Autowired
-    PolizasDetallesSevice polizasDetallesSevice;
+    PolizasDetallesService polizasDetallesSevice;
 
     @Autowired
     UtilDao utilDao;

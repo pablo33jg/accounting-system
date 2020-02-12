@@ -19,7 +19,7 @@ import java.util.Optional;
 
 @Service
 @Transactional
-public class PolizasDetallesSevice {
+public class PolizasDetallesService {
 
     @Autowired
     PolizasDetallesRepository polizasDetallesRepository;

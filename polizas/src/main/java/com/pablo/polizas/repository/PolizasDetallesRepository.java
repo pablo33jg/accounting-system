@@ -13,13 +13,13 @@ import java.util.List;
 
 public interface PolizasDetallesRepository extends JpaRepository<PolizasDetalles, PolizasDetallesPk> {
 
-    @Query("FROM PolizasDetalles polizasDetalles WHERE empresaId = :empresaId AND tipoId = :tipoId AND numero = :numero")
+    @Query("FROM PolizasDetalles polizasDetalles WHERE empresaId = :empresaId AND tipoId = :tipoId AND numero = :numero AND ejercicio = :ejercicio AND periodo = :periodo")
     List<PolizasDetalles> findByPolizasPk(
             @Param("empresaId")Integer empresaId,
             @Param("tipoId")Integer almacenId,
             @Param("numero")Integer numero,
             @Param("ejercicio")Integer ejercicio,
-            @Param("pariodo")Integer periodo
+            @Param("periodo")Integer periodo
     );
 
     @Query("FROM PolizasDetalles polizasDetalles WHERE empresaId = :empresaId AND cuenta = :cuenta AND fecha between :from AND :to")

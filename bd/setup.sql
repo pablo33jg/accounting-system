@@ -98,8 +98,26 @@ END
 GO
 
 IF NOT EXISTS (SELECT name FROM master.sys.server_principals WHERE name = 'saldosu')
-BEGIN 
+BEGIN
   CREATE LOGIN saldosu WITH PASSWORD = '3124ep5S1'
   CREATE USER saldosu FOR LOGIN saldosu
   ALTER SERVER ROLE sysadmin ADD MEMBER saldosu
+END
+
+GO
+
+IF NOT EXISTS (SELECT name FROM master.dbo.sysdatabases
+WHERE '[' + name + ']' = 'polizas'
+or name = 'polizas')
+BEGIN
+  CREATE DATABASE polizas
+END
+
+GO
+
+IF NOT EXISTS (SELECT name FROM master.sys.server_principals WHERE name = 'polizasu')
+BEGIN
+  CREATE LOGIN polizasu WITH PASSWORD = '3124ep5P1'
+  CREATE USER polizasu FOR LOGIN polizasu
+  ALTER SERVER ROLE sysadmin ADD MEMBER polizasu
 END
