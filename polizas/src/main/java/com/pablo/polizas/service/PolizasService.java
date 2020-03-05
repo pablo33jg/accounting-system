@@ -48,21 +48,21 @@ public class PolizasService {
         return polizasRepository.findByPeriodo(empresaId, tipoId, ejercicio, periodo, pageable).toList();
     }
 
-    public Polizas save(Polizas polizas){
-        polizas.setFechaModificacion(utilDao.getCurrentDateTime());
+    public Polizas save(Polizas polizas, String authToken){
+        polizas.setFechaModificacion(utilDao.now());
         Long numero = polizasRepository.max(polizas.getEmpresaId(), polizas.getTipoId(), polizas.getEjercicio(), polizas.getPeriodo());
         polizas.setNumero(numero.intValue() + 1);
         polizas = polizasRepository.save(polizas);
         polizas.getPolizasDetalles().stream().forEach(d -> d.setNumero(numero.intValue() + 1));
-        polizas.setPolizasDetalles(polizasDetallesSevice.save(polizas.getPolizasDetalles()));
+        polizas.setPolizasDetalles(polizasDetallesSevice.save(polizas.getPolizasDetalles(), authToken));
         return polizas;
     }
 
-    public Polizas update(Polizas polizas){
+    public Polizas update(Polizas polizas, String authToken){
         Polizas entity = exists(polizas.getPk());
         BeanUtils.copyProperties(polizas, entity);
-        entity.setFechaModificacion(utilDao.getCurrentDateTime());
-        entity.setPolizasDetalles(polizasDetallesSevice.save(entity.getPolizasDetalles()));
+        entity.setFechaModificacion(utilDao.now());
+        entity.setPolizasDetalles(polizasDetallesSevice.save(entity.getPolizasDetalles(), authToken));
         return entity;
     }
 

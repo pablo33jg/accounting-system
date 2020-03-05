@@ -24,6 +24,9 @@ public class PolizasDetallesService {
     @Autowired
     PolizasDetallesRepository polizasDetallesRepository;
 
+    @Autowired
+    SaldosRemoteClient saldosRemoteClient;
+
     private PolizasDetalles exists(PolizasDetallesPk polizasDetallesPk) {
         return polizasDetallesRepository.findById(polizasDetallesPk)
                 .orElseThrow(() -> IdEntityNotFoundException.from(polizasDetallesPk.toString(), PolizasDetalles.class.getSimpleName()) );
@@ -47,9 +50,10 @@ public class PolizasDetallesService {
         return save(polizasDetalles);
     }
 
-    public List<PolizasDetalles> save(List<PolizasDetalles> polizasDetalles){
+    public List<PolizasDetalles> save(List<PolizasDetalles> polizasDetalles, String authToken){
         polizasDetalles.stream().forEach(p -> {
                 p = update(p);
+                saldosRemoteClient.addSaldo(p.getCuenta(), p.getEmpresaId(), p.getEjercicio(), p.getPeriodo(), p.getCargo(), p.getAbono(), authToken);
         });
         return polizasDetalles;
     }

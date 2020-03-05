@@ -2,32 +2,33 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="bc8cec4d-8db8-4328-bb2e-1a37c0d49e29" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileContent/fileContent.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileContent/fileContent.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/taskHistory/taskHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/taskHistory/taskHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/taskHistory/taskHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/4.8.1/taskHistory/taskHistory.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateway/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../gateway/build/libs/service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/build/libs/service.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/config/CuentasRemoteConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/config/LoginRemoteConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/filter/RequestFilter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/CuentasBean.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/CuentasRemoteCliente.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/LoginRemoteCliente.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/SaldosRemoteClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/UsuariosService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/UtilService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/test/java/com/pablo/polizas/controller/PolizasControllerTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../bd/.copy-setup.sql.swp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../bd/copy-setup.sql" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../gateway/market" beforeDir="false" afterPath="$PROJECT_DIR$/../gateway/market" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileContent/fileContent.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileContent/fileContent.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/taskHistory/taskHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/taskHistory/taskHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/taskHistory/taskHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/4.8.1/taskHistory/taskHistory.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../monitor/build/libs/service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../monitor/build/libs/service.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas.zip" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas.zip" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasPk.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/bootstrap.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/bootstrap.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/PolizasApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/PolizasApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/controller/PolizasController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/controller/PolizasController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasDetalles.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasDetalles.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/repository/UtilDaoCustom.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/repository/UtilDaoCustom.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/repository/UtilDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/repository/UtilDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/PolizasDetallesService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/PolizasDetallesService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/PolizasService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/PolizasService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/util/WebSecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/util/WebSecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/V1__schema_polizas.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/V1__schema_polizas.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/v1_Polizas_Schema.sql" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/controller/SaldosController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/controller/SaldosController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/SaldosService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/pablo/saldos/service/SaldosService.java" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -73,15 +74,16 @@
     <property name="Repository.Attach.Annotations" value="false" />
     <property name="Repository.Attach.JavaDocs" value="false" />
     <property name="Repository.Attach.Sources" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/main/java/com/pablo/saldos/repository" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/main/java/com/pablo/saldos/config" />
     <property name="restartRequiresConfirmation" value="false" />
     <property name="settings.editor.selected.configurable" value="reference.projectsettings.compiler.annotationProcessors" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/src/main/resources/db/migration" />
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.pablo.saldos.model" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/java/com/pablo/saldos/config" />
       <recent name="$PROJECT_DIR$/src/main/java/com/pablo/saldos/repository" />
       <recent name="$PROJECT_DIR$/src/main/resources" />
       <recent name="$PROJECT_DIR$/src/main/java/com/pablo/saldos" />
@@ -93,8 +95,8 @@
       <recent name="com.pablo.saldos.exception" />
       <recent name="com.pablo.saldos.model" />
     </key>
-    <key name="CreateClassDialog.RecentsKey">
-      <recent name="com.pablo.saldos.model" />
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/resources/db/migration" />
     </key>
   </component>
   <component name="RunDashboard">

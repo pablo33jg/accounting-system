@@ -1,5 +1,6 @@
 package com.pablo.polizas.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
@@ -7,6 +8,8 @@ import lombok.Setter;
 import lombok.experimental.Tolerate;
 
 import javax.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Calendar;
 
 @Entity
@@ -47,7 +50,8 @@ public class PolizasDetalles {
     private Integer ejercicio;
 
     @Column(name = "Fecha")
-    private Calendar fecha;
+    @JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    private LocalDateTime fecha;
 
     @Column(name = "Poliza")
     private String poliza;

@@ -18,11 +18,11 @@ public class SaldosController {
             @RequestParam("empresaId")Integer empresaId,
             @RequestParam("ejercicio")Integer ejercicio,
             @RequestParam("periodo")Integer periodo,
-            @RequestParam("importe")Double importe,
-            @RequestParam("esCargo")Boolean esCargo,
+            @RequestParam("importe")Double cargo,
+            @RequestParam("esCargo")Double abono,
             @RequestHeader("authToken")String authToken
     ){
-        saldosService.update(cuenta, empresaId, ejercicio, periodo, importe, esCargo, authToken);
+        saldosService.update(cuenta, empresaId, ejercicio, periodo, cargo, abono, authToken);
     }
 
     @GetMapping("{cuenta}/cuenta")

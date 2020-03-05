@@ -1,5 +1,6 @@
 package com.pablo.polizas.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,6 +9,7 @@ import org.hibernate.validator.constraints.EAN;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.Calendar;
 import java.util.List;
 
@@ -57,16 +59,15 @@ public class Polizas {
     private String concepto;
 
     @Column(name = "Fecha")
-    private Calendar fecha;
-
-    @Column(name = "Fechahora")
-    private Calendar fechaHora;
+    @JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    private LocalDateTime fecha;
 
     @Column(name = "Usuarioid")
     private Integer usuarioId;
 
     @Column(name = "Fechamodificacion")
-    private Calendar fechaModificacion;
+    @JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    private LocalDateTime fechaModificacion;
 
     @OneToMany(targetEntity = PolizasDetalles.class, fetch = FetchType.LAZY)
     @JoinColumns({

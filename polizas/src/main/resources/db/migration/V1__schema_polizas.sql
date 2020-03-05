@@ -6,8 +6,7 @@ CREATE TABLE Polizas(
     Periodo INT NOT NULL,
     Poliza VARCHAR(10) NOT NULL,
     Concepto VARCHAR(200) NOT NULL,
-    Fecha DATE NOT NULL,
-    FechaHora DATETIME NOT NULL,
+    Fecha DATETIME NOT NULL,
     UsuarioId INT NULL,
     FechaModificacion DATETIME NOT NULL,
     CONSTRAINT [PK_Polizas] PRIMARY KEY CLUSTERED(
@@ -26,6 +25,7 @@ CREATE TABLE PolizasDetalles(
     Ejercicio INT NOT NULL,
     Periodo INT NOT NULL,
     Consecutivo INT NOT NULL,
+    Fecha DATETIME NOT NULL,
     Cuenta varchar(20) NOT NULL,
     DepartamentoId INT NULL,
     Uuid VARCHAR(32) NULL,

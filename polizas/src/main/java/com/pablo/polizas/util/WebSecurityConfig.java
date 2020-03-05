@@ -1,6 +1,6 @@
 package com.pablo.polizas.util;
 
-import org.apache.catalina.filters.RequestFilter;
+import com.pablo.polizas.filter.RequestFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

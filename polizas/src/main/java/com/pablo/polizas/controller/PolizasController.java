@@ -10,6 +10,7 @@ import com.pablo.polizas.util.JwtTokenUtil;
 import com.pablo.polizas.util.ResponseListWrapper;
 import feign.Body;
 import jdk.jfr.BooleanFlag;
+import lombok.experimental.Delegate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.validation.BindingResult;
@@ -54,7 +55,7 @@ public class PolizasController {
             throw InvalidRequestException.from("Datos incorrectos", result.getAllErrors());
         UsuariosBean usuario = jwtTokenUtil.getClaim(authToken.substring(7));
         polizas.setUsuarioId(usuario.getId());
-        return polizasService.save(polizas);
+        return polizasService.save(polizas, authToken);
     }
 
     @PostMapping("list")
@@ -68,5 +69,22 @@ public class PolizasController {
                 .data(polizasService.find(filtroWrapper))
                 .total(polizasService.count(filtroWrapper))
                 .build();
+    }
+
+    @Delegate
+    public void delete(
+            @RequestParam("empresaId")Integer empresaId,
+            @RequestParam("tipoId")Integer tipoId,
+            @RequestParam("numero")Integer numero,
+            @RequestParam("ejercicioId")Integer ejercicioId,
+            @RequestParam("periodo")Integer periodo
+    ){
+        polizasService.delete(PolizasPk.builder()
+                .empresaId(empresaId)
+                .tipoId(tipoId)
+                .numero(numero)
+                .ejercicio(ejercicioId)
+                .periodo(periodo)
+        );
     }
 }

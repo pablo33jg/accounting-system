@@ -1,8 +1,29 @@
+buildscript {
+	ext {
+		springBootVersion = '2.2.1.RELEASE'
+	}
+	repositories {
+		jcenter()
+		mavenCentral()
+	}
+	dependencies {
+		classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+		classpath 'com.bmuschko:gradle-docker-plugin:3.5.0'
+		classpath("org.asciidoctor:asciidoctor-gradle-plugin:1.5.3")
+	}
+}
+
 plugins {
 	id 'org.springframework.boot' version '2.2.4.RELEASE'
 	id 'io.spring.dependency-management' version '1.0.9.RELEASE'
 	id 'java'
 }
+
+apply plugin: 'org.springframework.boot'
+apply plugin: 'jacoco'
+apply plugin: 'org.asciidoctor.convert'
+apply plugin: 'io.spring.dependency-management'
+apply plugin: com.bmuschko.gradle.docker.DockerRemoteApiPlugin
 
 group = 'com.pablo'
 version = '0.0.1-SNAPSHOT'
@@ -24,6 +45,7 @@ repositories {
 
 ext {
 	set('springCloudVersion', "Hoxton.SR1")
+	springBootAdminVersion = '2.0.2'
 }
 
 dependencies {
@@ -38,7 +60,7 @@ dependencies {
 	runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation('org.springframework.boot:spring-boot-starter-test') {
-		exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+		//exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
 	}
 	testImplementation 'org.springframework.security:spring-security-test'
 	implementation 'io.jsonwebtoken:jjwt:0.9.1'
@@ -46,6 +68,7 @@ dependencies {
 
 dependencyManagement {
 	imports {
+		mavenBom "de.codecentric:spring-boot-admin-dependencies:${springBootAdminVersion}"
 		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
 	}
 }
@@ -53,3 +76,37 @@ dependencyManagement {
 test {
 	useJUnitPlatform()
 }
+
+asciidoctor {
+	sourceDir 'src/main/asciidoc'
+	attributes 	'snippets': file('build/snippets'),
+			'toc': 'left'
+}
+
+bootJar {
+	baseName('polizas')
+	version('')
+}
+
+task createDockerfile(type: com.bmuschko.gradle.docker.tasks.image.Dockerfile) {
+	destFile = project.file('build/libs/Dockerfile')
+	from 'openjdk:11.0-jdk'
+	maintainer 'pablo "kw_z@hotmail.com"'
+	copyFile 'polizas.jar', '/opt/polizas.jar'
+
+	exposePort 8080
+	entryPoint 'java', "-Djava.awt.headless=true", "-Xms256m", "-Xmx256m", '-jar', '/opt/polizas.jar'
+}
+
+task buildImage(type: com.bmuschko.gradle.docker.tasks.image.DockerBuildImage) {
+	dependsOn createDockerfile
+	inputDir = createDockerfile.destFile.parentFile
+	tag = 'pablo32/polizas:' + project.version.toLowerCase()
+}
+
+task pushImage(type: com.bmuschko.gradle.docker.tasks.image.DockerPushImage) {
+	dependsOn buildImage
+	imageName = buildImage.tag
+}
+
+createDockerfile.dependsOn bootJar

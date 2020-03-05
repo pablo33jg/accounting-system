@@ -40,15 +40,13 @@ public class SaldosService {
         return saldosRepository.save(saldos);
     }
 
-    public void update(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo, Double importe, Boolean esCargo, String authToken){
+    public void update(String cuenta, Integer empresaId, Integer ejercicio, Integer periodo, Double cargo, Double abono, String authToken){
         CuentasBean cuentas = cuentasRemoteCliente.getByCuenta(cuenta, empresaId, authToken);
         Saldos saldos = exists(cuenta, empresaId, ejercicio, periodo);
-        if(esCargo)
-            saldos.setCargo(saldos.getCargo() + importe);
-        else
-            saldos.setAbono(saldos.getAbono() + importe);
+        saldos.setCargo(saldos.getCargo() + (cargo == null ? 0 : cargo));
+        saldos.setAbono(saldos.getAbono() + (abono == null ? 0 : abono));
         if(!cuentas.getEsInicial())
-            update(cuentas.getCuentaPadre(), empresaId, ejercicio, periodo, importe, esCargo, authToken);
+            update(cuentas.getCuentaPadre(), empresaId, ejercicio, periodo, cargo, abono, authToken);
     }
 
     public List<Saldos> findByEjercicio(String cuenta, Integer ejercicio){
