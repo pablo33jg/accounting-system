@@ -63,6 +63,7 @@ dependencies {
 		//exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
 	}
 	testImplementation 'org.springframework.security:spring-security-test'
+	testCompile('org.springframework.restdocs:spring-restdocs-mockmvc')
 	implementation 'io.jsonwebtoken:jjwt:0.9.1'
 }
 

@@ -71,7 +71,7 @@ public class PolizasController {
                 .build();
     }
 
-    @Delegate
+    @DeleteMapping
     public void delete(
             @RequestParam("empresaId")Integer empresaId,
             @RequestParam("tipoId")Integer tipoId,
@@ -85,6 +85,7 @@ public class PolizasController {
                 .numero(numero)
                 .ejercicio(ejercicioId)
                 .periodo(periodo)
+                .build()
         );
     }
 }

@@ -156,7 +156,9 @@ public class PolizasControllerTests {
         ).andExpect(status().isOk())
                 .andExpect(jsonPath("id").isNotEmpty())
                 .andReturn();
-
+        json = result.getResponse().getContentAsString();
+        polizas = mapper.readValue(json, Polizas.class);
+        polizasService.delete(polizas.getPk());
         System.out.println(json);
     }
 }

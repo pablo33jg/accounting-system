@@ -73,4 +73,8 @@ public class PolizasService {
     public Long count(FiltroWrapper filtro) throws NoSuchFieldException, ClassNotFoundException {
         return polizasRepository.countAll(filtro);
     }
+
+    public void delete(PolizasPk polizasPk){
+        polizasRepository.deleteById(polizasPk);
+    }
 }
