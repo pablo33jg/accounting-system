@@ -68,7 +68,8 @@ public class LoginFilter implements Filter {
                 System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
                 if (!path.equals(context + "/v1/login") &&
                         !path.equals(context + "/v1/nonce") &&
-                        !path.equals(context + "/v1/nonce/")) {
+                        !path.equals(context + "/v1/nonce/") &&
+                        !path.equals(context + "/error")) {
                     try {
                         if (!isValidJwtToken(authToken, httpRequest)) {
                             System.out.println("El authtoken " + authToken + " Es invalido");
