@@ -44,7 +44,7 @@ spring.datasource:
   hibernate:
     dialect: org.hibernate.dialect.SQLServer2012Dialect
     show_sql: false
-seconds-expire: 43200
+seconds-expire: 86400
 environment: prod
 #logging.pattern.console:
 jwt.secret: pablo
