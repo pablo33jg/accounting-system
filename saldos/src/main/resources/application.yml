@@ -37,7 +37,7 @@ spring.main.allow-bean-definition-overriding: true
 spring.aop.proxy-target-class: true
 spring.datasource:
   driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
-  url: jdbc:sqlserver://localhost;databaseName=saldos
+  url: jdbc:sqlserver://localhost:1434;databaseName=saldos
   username: saldosu
   password: 3124ep5S1
 

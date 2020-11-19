@@ -6,7 +6,9 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -42,8 +44,10 @@ public class UtilDaoImpl implements UtilDaoCustom{
     public LocalDateTime now(){
         String queryString = "SELECT GETDATE() AS Fecha";
         Query query = em.createNativeQuery(queryString);
-        //query.("Fecha", CalendarType.INSTANCE);
-        Calendar calendar = Calendar.getInstance();
-        return (LocalDateTime) query.getSingleResult();
+        Timestamp t = (Timestamp) query.getSingleResult();
+        //Date d = new Date(t.getTime());
+        return Instant.ofEpochMilli(t.getTime())
+                .atZone(ZoneId.of("America/Mexico_City"))
+                .toLocalDateTime();
     }
 }

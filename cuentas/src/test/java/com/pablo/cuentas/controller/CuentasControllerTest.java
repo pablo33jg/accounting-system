@@ -10,6 +10,7 @@ import com.pablo.cuentas.service.CuentasService;
 import com.pablo.cuentas.service.UsuariosRemoteCliente;
 import com.pablo.cuentas.service.UsuariosService;
 import com.pablo.cuentas.util.JwtTokenUtil;
+import com.pablo.cuentas.util.Util;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -18,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.restdocs.AutoConfigureRestDocs;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.ClientHttpRequest;
 import org.springframework.test.context.ContextConfiguration;
@@ -109,11 +111,13 @@ public class CuentasControllerTest {
 
     @Test
     public void insertCuentas() throws Exception{
+        Cuentas cuentaPadre = createCuentaPadre("100400000","Activo");
+
         Cuentas cuentas = Cuentas.builder()
                 .cuenta("100100100")
                 .empresaId(usuario.getEmpresaId())
                 .naturaleza(1)
-                .cuentaPadre("100100000")
+                .cuentaPadre("100400000")
                 .nombre("Cuenta detalle")
                 .esDetalle(true)
                 .esInicial(false)
@@ -129,16 +133,138 @@ public class CuentasControllerTest {
                 .header("authToken", token)
         ).andExpect(status().isCreated());
 
-        cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
+        cuentasService.delete(cuentas.getPk());
+        cuentasService.delete(cuentaPadre.getPk());
+    }
+
+    @Test
+    public void shouldFailWhenInsertCuentasWithBadFormat() throws Exception{
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("10010010000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(Util.CUENTAS_NATURALEZA_DEUDORA)
+                .nombre("Cuenta nivel1")
+                .esDetalle(false)
+                .esInicial(true)
+                .esDeResultados(false)
+                .build();
+
+        String json = objectMapper.writeValueAsString(cuentas);
+
+        mockMvc.perform(
+                post("/v1/cuentas/")
+                        .contentType(APPLICATION_JSON)
+                        .content(json)
+                        .header("authToken", token)
+        ).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("code").value("409"));
+    }
+
+    @Test
+    public void shouldFailWhenInsertCuentasWithPadreDetalleDontExist() throws Exception{
+        //Cuentas cuentaPadre = createCuentaPadre("100100100","Cuenta detalles padre");
+
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100101")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(Util.CUENTAS_NATURALEZA_DEUDORA)
+                .cuentaPadre("100100100")
+                .nombre("Cuenta detalle detalle")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        String json = objectMapper.writeValueAsString(cuentas);
+
+        mockMvc.perform(
+                post("/v1/cuentas/")
+                        .contentType(APPLICATION_JSON)
+                        .content(json)
+                        .header("authToken", token)
+        ).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("code").value("404"));
+
+        //cuentasService.delete(cuentaPadre.getPk());
+    }
+
+    @Test
+    public void shouldFailWhenInsertCuentasWithPadreIsNotDetalle() throws Exception{
+        //Cuentas cuentaPadre = createCuentaPadre("100100100","Cuenta detalles padre");
+
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100101")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(Util.CUENTAS_NATURALEZA_DEUDORA)
+                .cuentaPadre("100100100")
+                .nombre("Cuenta detalle detalle")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        String json = objectMapper.writeValueAsString(cuentas);
+
+        mockMvc.perform(
+                post("/v1/cuentas/")
+                        .contentType(APPLICATION_JSON)
+                        .content(json)
+                        .header("authToken", token)
+        ).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("code").value("404"));
+
+        //cuentasService.delete(cuentaPadre.getPk());
+    }
+
+    @Test
+    public void shouldGetACuenta() throws Exception{
+        Cuentas cuentaPadre = createCuentaPadre("100600000", "cuenta padre get");
+
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100100")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100600000")
+                .nombre("Cuenta detalle get")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+        cuentasService.save(cuentas);
+
+        String url = String.format("/v1/cuentas/%s?empresaId=%d", cuentas.getCuenta(), cuentas.getEmpresaId());
+        mockMvc.perform(
+                get(url)
+                        .contentType(APPLICATION_JSON)
+                        .header("authToken", token)
+        ).andExpect(status().isOk())
+        .andExpect(jsonPath("cuenta").value(cuentas.getCuenta()));
+
+        cuentasService.delete(cuentas.getPk());
+        cuentasService.delete(cuentaPadre.getPk());
+    }
+
+    @Test
+    public void shouldFailWhenGetACuenta() throws Exception{
+
+        String url = String.format("/v1/cuentas/%s?empresaId=%d", "0000000000", 1);
+        mockMvc.perform(
+                get(url)
+                        .contentType(APPLICATION_JSON)
+                        .header("authToken", token)
+        ).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("code").value("404"));
     }
 
     @Test
     public void updateCuentas() throws Exception{
+        Cuentas cuentaPadre = createCuentaPadre("100200000","Cuenta padre update");
+
         Cuentas cuentas = Cuentas.builder()
                 .cuenta("100100500")
                 .empresaId(usuario.getEmpresaId())
                 .naturaleza(1)
-                .cuentaPadre("100100000")
+                .cuentaPadre("100200000")
                 .nombre("Cuenta detalle d")
                 .esDetalle(true)
                 .esInicial(false)
@@ -157,11 +283,73 @@ public class CuentasControllerTest {
                         .header("authToken", token)
         ).andExpect(status().isOk());
 
-        cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
+        cuentasService.delete(cuentas.getPk());
+        cuentasService.delete(cuentaPadre.getPk());
+    }
+
+    @Test
+    public void shouldFailWhenUpdateDuplicateCuentas() throws Exception{
+        Cuentas cuentaPadre = createCuentaPadre("100300000", "padre update duplicate");
+
+        Cuentas cuentas1 = Cuentas.builder()
+                .cuenta("100101000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100300000")
+                .nombre("Cuenta detalle duplicada")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        cuentas1 = cuentasService.save(cuentas1);
+
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta("100100010")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre("100300000")
+                .nombre("Cuenta detalle1")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build();
+
+        cuentas = cuentasService.save(cuentas);
+        cuentas.setNombre("Cuenta detalle duplicada");
+
+        String json = objectMapper.writeValueAsString(cuentas);
+
+        mockMvc.perform(
+                put("/v1/cuentas/")
+                        .contentType(APPLICATION_JSON)
+                        .content(json)
+                        .header("authToken", token)
+        ).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("code").value("402"));
+
+        cuentasService.delete(cuentas1.getPk());
+        cuentasService.delete(cuentas.getPk());
+        cuentasService.delete(cuentaPadre.getPk());
+    }
+
+    private Cuentas createCuentaPadre(String cuenta, String nombre){
+        Cuentas cuentas = Cuentas.builder()
+                .cuenta(cuenta)
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .nombre(nombre)
+                .esDetalle(false)
+                .esInicial(true)
+                .esDeResultados(false)
+                .build();
+        return cuentasService.save(cuentas);
     }
 
     @Test
     public void shouldFaildWhenIsDuplicated() throws Exception{
+        Cuentas cuentaPadre = createCuentaPadre("100100000", "Padre duplicated");
+
         Cuentas cuentas = Cuentas.builder()
                 .cuenta("100100211")
                 .empresaId(usuario.getEmpresaId())
@@ -182,13 +370,18 @@ public class CuentasControllerTest {
                         .contentType(APPLICATION_JSON)
                         .content(json)
                         .header("authToken", token)
-        ).andExpect(status().isConflict());
+        ).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("code").value("402"))
+        .andExpect(jsonPath("message").isNotEmpty());
 
-        cuentasService.delete(CuentasPk.builder().cuenta(cuentas.getCuenta()).empresaId(cuentas.getEmpresaId()).build());
+        cuentasService.delete(cuentas.getPk());
+        cuentasService.delete(cuentaPadre.getPk());
     }
 
     @Test
     public void shouldDelete() throws Exception{
+        Cuentas cuentaPadre = createCuentaPadre("100100000", "padre delete");
+
         Cuentas cuentas = Cuentas.builder()
                 .cuenta("100100200")
                 .empresaId(usuario.getEmpresaId())
@@ -207,14 +400,16 @@ public class CuentasControllerTest {
                 .contentType(APPLICATION_JSON)
                 .header("authToken", token)
         ).andExpect(status().isOk());
+        cuentasService.delete(cuentaPadre.getPk());
     }
 
     @Test
+    @Order(1)
     public void shoudGetFirstLevel() throws Exception{
         List<Cuentas> cuentasList = createCuentas();
 
         mockMvc.perform(
-                get("/v1/cuentas/by-first-level?empresaId=" + usuario.getEmpresaId())
+                get("/v1/cuentas/first-level?empresaId=" + usuario.getEmpresaId())
                 .contentType(APPLICATION_JSON)
                 .header("authToken", token)
         ).andExpect(status().isOk())
@@ -232,11 +427,12 @@ public class CuentasControllerTest {
     }
 
     @Test
+    @Order(2)
     public void shouldGetScondLevel() throws Exception{
         List<Cuentas> cuentasList = createCuentas();
 
         MvcResult result = mockMvc.perform(
-                get("/v1/cuentas/by-next-level/100000000?empresaId=" + usuario.getEmpresaId())
+                get("/v1/cuentas/next-level/100000000?empresaId=" + usuario.getEmpresaId())
                         .contentType(APPLICATION_JSON)
                         .header("authToken", token)
         ).andExpect(status().isOk())

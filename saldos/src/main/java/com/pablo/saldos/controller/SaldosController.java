@@ -18,8 +18,8 @@ public class SaldosController {
             @RequestParam("empresaId")Integer empresaId,
             @RequestParam("ejercicio")Integer ejercicio,
             @RequestParam("periodo")Integer periodo,
-            @RequestParam("importe")Double cargo,
-            @RequestParam("esCargo")Double abono,
+            @RequestParam(value = "cargo", required = false, defaultValue = "0")Double cargo,
+            @RequestParam(value = "abono", required = false, defaultValue = "0")Double abono,
             @RequestHeader("authToken")String authToken
     ){
         saldosService.update(cuenta, empresaId, ejercicio, periodo, cargo, abono, authToken);

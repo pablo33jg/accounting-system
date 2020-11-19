@@ -13,6 +13,7 @@ import jdk.jfr.BooleanFlag;
 import lombok.experimental.Delegate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
+import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("polizas")
+@RequestMapping("v1/polizas")
 public class PolizasController {
 
     @Autowired
@@ -46,6 +47,7 @@ public class PolizasController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Polizas insert(
             @RequestHeader("authToken")String authToken,
             @Valid @RequestBody Polizas polizas,

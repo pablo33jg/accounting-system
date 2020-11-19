@@ -2,6 +2,7 @@ package com.pablo.polizas.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,6 +23,7 @@ public class PolizasDetalles {
 
     @Tolerate public PolizasDetalles(){}
 
+    @JsonIgnore
     public PolizasDetallesPk getPk(){
         return PolizasDetallesPk.builder()
                 .empresaId(empresaId)
@@ -50,7 +52,8 @@ public class PolizasDetalles {
     private Integer ejercicio;
 
     @Column(name = "Fecha")
-    @JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    //@JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    @JsonDeserialize(using = CustomJsonDateDeserializer.class, as = LocalDateTime.class)
     private LocalDateTime fecha;
 
     @Column(name = "Poliza")

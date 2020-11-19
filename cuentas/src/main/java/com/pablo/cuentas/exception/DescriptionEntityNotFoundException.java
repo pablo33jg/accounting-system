@@ -14,7 +14,7 @@ public class DescriptionEntityNotFoundException extends RuntimeException {
     }
 
     public static DescriptionEntityNotFoundException from(String description, String clase){
-        String mensaje = String.format("El registro con descripcion %d no se encuentra", description);
+        String mensaje = String.format("No se encuentra la cuenta %s", description);
         DescriptionEntityNotFoundException ex = new DescriptionEntityNotFoundException(mensaje);
         ex.setDescription(description);
         ex.setClase(clase);

@@ -1,6 +1,9 @@
 package com.pablo.polizas.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +26,7 @@ public class Polizas {
 
     @Tolerate public Polizas(){}
 
+    @JsonIgnore
     public PolizasPk getPk(){
         return PolizasPk.builder()
                 .empresaId(empresaId)
@@ -59,17 +63,20 @@ public class Polizas {
     private String concepto;
 
     @Column(name = "Fecha")
-    @JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    //@JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    @JsonDeserialize(using = CustomJsonDateDeserializer.class, as = LocalDateTime.class)
+    @JsonSerialize(using = CustomJsonDateSerializer.class, as = LocalDateTime.class)
     private LocalDateTime fecha;
 
     @Column(name = "Usuarioid")
     private Integer usuarioId;
 
     @Column(name = "Fechamodificacion")
-    @JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    //@JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
+    @JsonDeserialize(using = CustomJsonDateDeserializer.class, as = LocalDateTime.class)
     private LocalDateTime fechaModificacion;
 
-    @OneToMany(targetEntity = PolizasDetalles.class, fetch = FetchType.LAZY)
+    @OneToMany(targetEntity = PolizasDetalles.class)
     @JoinColumns({
             @JoinColumn(name = "Empresaid", referencedColumnName = "Empresaid", insertable = false, updatable = false),
             @JoinColumn(name = "Tipoid", referencedColumnName = "Tipoid", insertable = false, updatable = false),

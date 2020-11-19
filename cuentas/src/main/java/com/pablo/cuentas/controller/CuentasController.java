@@ -67,14 +67,14 @@ public class CuentasController {
         cuentasService.delete(CuentasPk.builder().cuenta(cuenta).empresaId(empresaId).build());
     }
 
-    @GetMapping("by-first-level")
+    @GetMapping("first-level")
     public List<Cuentas> getByNivel(
             @RequestParam("empresaId") Integer empresaId
     ){
         return cuentasService.findFirstLevel(empresaId);
     }
 
-    @GetMapping("by-next-level/{cuenta}")
+    @GetMapping("next-level/{cuenta}")
     public List<Cuentas> getNextLevel(
             @PathVariable("cuenta") String cuenta,
             @RequestParam("empresaId") Integer empresaId

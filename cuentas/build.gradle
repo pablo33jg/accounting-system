@@ -66,9 +66,6 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 
-	compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
-	compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')
-
 	implementation 'org.flywaydb:flyway-core'
 	compileOnly 'org.projectlombok:lombok'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
@@ -82,8 +79,11 @@ dependencies {
 
 	implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
 
-	compile('org.springframework.cloud:spring-cloud-starter-sleuth')
+	/*compile('org.springframework.cloud:spring-cloud-starter-sleuth')
 	compile "org.springframework.cloud:spring-cloud-starter-zipkin"
+	compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
+	compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')
+	compile "io.micrometer:micrometer-registry-prometheus"*/
 
 	implementation 'io.jsonwebtoken:jjwt:0.9.1'
 }

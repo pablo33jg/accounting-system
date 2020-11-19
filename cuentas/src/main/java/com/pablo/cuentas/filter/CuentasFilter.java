@@ -64,19 +64,17 @@ public class CuentasFilter implements Filter {
                 System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
                 if (!path.equals(context + "/v1/login") &&
                         !path.equals(context + "/v1/nonce") &&
-                        !path.equals(context + "/v1/nonce/")) {
+                        !path.equals(context + "/v1/nonce/") &&
+                        !path.equals(context + "/error")) {
                     try {
                         if (!isValidJwtToken(authToken, httpRequest)) {
                             System.out.println("El authtoken " + authToken + " Es invalido");
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
-                            return;
                         }
-                    } catch (AuthTokenExpireException e) {
-                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
-                        return;
-                    } catch (IllegalArgumentException | ExpiredJwtException e){
-                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
-                        return;
+                    } /*catch (AuthTokenExpireException e) {
+                        //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
+                    }*/ catch (IllegalArgumentException | ExpiredJwtException e){
+                        //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
                     }
                 }
             }

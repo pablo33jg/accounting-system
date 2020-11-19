@@ -17,6 +17,7 @@ import javax.servlet.*;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Date;
 
 @Component
@@ -60,22 +61,21 @@ public class RequestFilter implements Filter {
 
             }
             else {
-                System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
                 if (!path.equals(context + "/v1/login") &&
                         !path.equals(context + "/v1/nonce") &&
                         !path.equals(context + "/v1/nonce/")) {
                     try {
+                        System.out.println("{Request:" + path + ",Method:" + method + ",Fecha: " + LocalDate.now() + ",Token:" + authToken + "}");
                         if (!isValidJwtToken(authToken, httpRequest)) {
                             System.out.println("El authtoken " + authToken + " Es invalido");
-                            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
-                            return;
+                            //response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
                         }
                     } catch (AuthTokenExpireException e) {
                         response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
-                        return;
                     } catch (IllegalArgumentException | ExpiredJwtException e){
                         response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
-                        return;
+                    } catch (Exception e){
+                        e.printStackTrace();
                     }
                 }
             }

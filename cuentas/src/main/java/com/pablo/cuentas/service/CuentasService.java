@@ -1,8 +1,7 @@
 package com.pablo.cuentas.service;
 
-import com.pablo.cuentas.exception.DescriptionEntityNotFoundException;
-import com.pablo.cuentas.exception.DuplicatedEntityException;
-import com.pablo.cuentas.exception.HasSubLevelsException;
+import com.pablo.cuentas.exception.*;
+import com.pablo.cuentas.model.Configuracion;
 import com.pablo.cuentas.model.Cuentas;
 import com.pablo.cuentas.model.CuentasPk;
 import com.pablo.cuentas.repository.CuentasRepository;
@@ -24,6 +23,9 @@ public class CuentasService {
     CuentasRepository cuentasRepository;
 
     @Autowired
+    private ConfiguracionService configuracionService;
+
+    @Autowired
     UtilDao utilDao;
 
     private Cuentas exists(CuentasPk cuentasPk){
@@ -33,8 +35,11 @@ public class CuentasService {
 
     private void isDuplicated(Cuentas cuenta){
         Optional<Cuentas> optional = cuentasRepository.findByCuenta(cuenta.getNombre(), cuenta.getEmpresaId());
-        if(optional.isPresent() && optional.get().equals(cuenta))
-            throw DuplicatedEntityException.from(cuenta.getCuenta(), Cuentas.class.getSimpleName());
+        if(optional.isPresent()) {
+            Cuentas entity = optional.get();
+            if(!cuenta.getCuenta().equals(entity.getCuenta()))
+                throw DuplicatedEntityException.from(cuenta.getCuenta(), Cuentas.class.getSimpleName());
+        }
     }
 
     public Cuentas findById(CuentasPk cuentasPk){
@@ -50,12 +55,34 @@ public class CuentasService {
     }
 
     public Cuentas save(Cuentas cuentas){
+        formatValidation(cuentas);
+        if(!cuentas.getEsInicial())
+            validateCuentaPadre(cuentas.getCuentaPadre(), cuentas.getEmpresaId());
         isDuplicated(cuentas);
+        try{
+            Cuentas entity = exists(cuentas.getPk());
+            if(entity != null)
+                throw DuplicatedEntityException.from(cuentas.getCuenta(), Cuentas.class.getSimpleName());
+        }catch (DescriptionEntityNotFoundException e){
+
+        }
         Calendar fecha = utilDao.getCurrentDateTime();
         cuentas.setFechaCreacion(fecha);
         cuentas.setFechaActualizacion(fecha);
         //Aqui se crean los saldos para todos los periodos del mes con el servicio de saldos
         return cuentasRepository.save(cuentas);
+    }
+
+    private void validateCuentaPadre(String cuentaPadre, Integer empresaId){
+        Cuentas entity = exists(CuentasPk.builder().cuenta(cuentaPadre).empresaId(empresaId).build());
+        if(entity.getEsDetalle())
+            throw new CuentaPadreDetalleException(cuentaPadre);
+    }
+
+    private void formatValidation(Cuentas cuenta){
+        Configuracion configuracion = configuracionService.find(cuenta.getEmpresaId());
+        if(!configuracion.getLength().equals(cuenta.getCuenta().length()))
+            throw new BadFormatException(cuenta.getCuenta());
     }
 
     public Cuentas update(Cuentas cuentas){

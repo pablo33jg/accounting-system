@@ -3,11 +3,19 @@ global:
   scrape_interval:     5s # Set the scrape interval to every 5 seconds.
   evaluation_interval: 5s # Evaluate rules every 5 seconds.
 scrape_configs:
-  - job_name: 'cliente-service'
+  - job_name: 'login-service'
     metrics_path: '/actuator/prometheus'
     static_configs:
-      - targets: ['clienteservice:8080']
-  #- job_name: 'pedidos-service'
-  #  metrics_path: '/actuator/prometheus'
-  #  static_configs:
-  #    - targets: ['pedidoservice:8080']
+      - targets: ['login-service:8080']
+  - job_name: 'cuentas-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['cuentas-service:8082']
+  - job_name: 'empresas-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['empresas-service:8080']
+  - job_name: 'saldos-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['saldos-service:8083']

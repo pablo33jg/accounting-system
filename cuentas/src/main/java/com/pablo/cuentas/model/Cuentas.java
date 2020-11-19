@@ -1,5 +1,6 @@
 package com.pablo.cuentas.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +24,7 @@ public class Cuentas {
 
     @Tolerate public Cuentas(){}
 
+    @JsonIgnore
     public CuentasPk getPk(){
         return CuentasPk.builder().cuenta(cuenta).empresaId(empresaId).build();
     }

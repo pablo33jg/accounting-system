@@ -59,9 +59,6 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 
-	/*compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
-  	compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')*/
-
 	implementation 'org.flywaydb:flyway-core'
 	compileOnly 'org.projectlombok:lombok'
 	runtimeOnly 'com.microsoft.sqlserver:mssql-jdbc'
@@ -76,8 +73,12 @@ dependencies {
 
 	compile('org.springframework.cloud:spring-cloud-starter-openfeign')
 
-  	/*compile('org.springframework.cloud:spring-cloud-starter-sleuth')
-  	compile "org.springframework.cloud:spring-cloud-starter-zipkin"*/
+	compile('org.springframework.cloud:spring-cloud-starter-netflix-eureka-client')
+	compile('org.springframework.cloud:spring-cloud-starter-netflix-hystrix')
+  	compile('org.springframework.cloud:spring-cloud-starter-sleuth')
+  	compile "org.springframework.cloud:spring-cloud-starter-zipkin"
+	compile "io.micrometer:micrometer-registry-prometheus"
+
 	testImplementation 'org.springframework.security:spring-security-test'
 	implementation 'io.jsonwebtoken:jjwt:0.9.1'
 }
@@ -102,7 +103,7 @@ task createDockerfile(type: com.bmuschko.gradle.docker.tasks.image.Dockerfile) {
 task buildImage(type: com.bmuschko.gradle.docker.tasks.image.DockerBuildImage) {
 	dependsOn createDockerfile
 	inputDir = createDockerfile.destFile.parentFile
-	tag = 'pablo32/login:' + project.version.toLowerCase()
+	tag = 'pablo32/login-center:' + project.version.toLowerCase()
 }
 
 task pushImage(type: com.bmuschko.gradle.docker.tasks.image.DockerPushImage) {

@@ -14,6 +14,7 @@ import com.pablo.saldos.model.Saldos;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.jupiter.api.Order;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.restdocs.AutoConfigureRestDocs;
@@ -26,6 +27,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.util.MultiValueMap;
 
+import javax.validation.Valid;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -58,26 +61,28 @@ public class SaldosControllerTests {
     CuentasRemoteCliente cuentasRemoteCliente;
 
     @Autowired
-    LoginRemoteCliente loginRemoteCliente;
+    JwtTokenUtil jwtTokenUtil;
 
     @Autowired
     MockMvc mockMvc;
 
     private UsuariosBean usuario;
     private String authToken;
-    private final String pwd = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
     private List<CuentasBean> cuentasList;
 
     @Before
     public void init() throws Exception{
-        usuario = UsuariosBean.builder().userName("admin").empresaId(1).build();
-        authToken = "Bearer " + loginRemoteCliente.login(pwd, usuario);
+        usuario = UsuariosBean.builder()
+                .id(10000)
+                .userName("admin")
+                .empresaId(1)
+                .build();
+        authToken = "Bearer " + jwtTokenUtil.generateToken(usuario);
         cuentasList = new ArrayList<>();
         CuentasBean cuentas = CuentasBean.builder()
                 .cuenta("100000000")
                 .empresaId(usuario.getEmpresaId())
                 .naturaleza(1)
-                .cuentaPadre("")
                 .nombre("Cuenta inicial 1")
                 .esDetalle(false)
                 .esInicial(true)
@@ -148,19 +153,30 @@ public class SaldosControllerTests {
                 .forEach(c -> cuentasRemoteCliente.deleteCuentas(c.getCuenta(), c.getEmpresaId(), authToken));
     }
 
-    @Test
+    /*@Test
     public void shouldGetCuenta() throws Exception{
-        CuentasBean cuentas = CuentasBean.builder()
+        CuentasBean cuentaPadre = cuentasRemoteCliente.createCuenta(CuentasBean.builder()
                 .cuenta("900000000")
                 .empresaId(usuario.getEmpresaId())
                 .naturaleza(1)
                 .cuentaPadre("")
-                .nombre("Cuenta get 1")
+                .nombre("Cuenta padre saldo")
                 .esDetalle(false)
                 .esInicial(true)
                 .esDeResultados(false)
-                .build();
-        cuentasRemoteCliente.createCuenta(cuentas, authToken);
+                .build(), authToken);
+
+        CuentasBean cuentas = cuentasRemoteCliente.createCuenta(CuentasBean.builder()
+                .cuenta("900100000")
+                .empresaId(usuario.getEmpresaId())
+                .naturaleza(1)
+                .cuentaPadre(cuentaPadre.getCuenta())
+                .nombre("Cuenta detalle saldo")
+                .esDetalle(true)
+                .esInicial(false)
+                .esDeResultados(false)
+                .build(), authToken);
+
 
         mockMvc.perform(
                 get("/v1/saldos/900000000/cuenta?empresaId=" + usuario.getEmpresaId())
@@ -169,10 +185,12 @@ public class SaldosControllerTests {
         ).andExpect(status().isOk())
         .andExpect(jsonPath("cuenta").value(cuentas.getCuenta()));
         cuentasRemoteCliente.deleteCuentas(cuentas.getCuenta(), cuentas.getEmpresaId(), authToken);
-    }
+        cuentasRemoteCliente.deleteCuentas(cuentaPadre.getCuenta(), cuentaPadre.getEmpresaId(), authToken);
+    }*/
 
     @Test
-    public void shouldAddSaldos()throws Exception{
+    @Order(1)
+    public void shouldAddCargo()throws Exception{
         String cuenta = "100001001";
         Integer ejercicio = Calendar.getInstance().get(Calendar.YEAR);
         Integer periodo = Calendar.getInstance().get(Calendar.MONTH) + 1;
@@ -183,14 +201,16 @@ public class SaldosControllerTests {
                 .param("empresaId", usuario.getEmpresaId().toString())
                 .param("ejercicio", String.valueOf(ejercicio))
                 .param("periodo", String.valueOf(periodo))
-                .param("importe", String.valueOf(200d))
-                .param("esCargo", String.valueOf(false))
+                .param("cargo", String.valueOf(200))
+                .param("abono", String.valueOf(0))
         ).andExpect(status().isOk());
 
         Saldos saldos = saldosService.findByEjercicioPeriodo("100001001", usuario.getEmpresaId(), ejercicio, periodo);
-        assertEquals(saldos.getAbono(), Double.valueOf(200));
+        assertEquals(saldos.getCargo(), Double.valueOf(200));
+        assertEquals(saldos.getAbono(), Double.valueOf(0));
         saldos = saldosService.findByEjercicioPeriodo("100000000", usuario.getEmpresaId(), ejercicio, periodo);
-        assertEquals(saldos.getAbono(), Double.valueOf(200));
+        assertEquals(saldos.getCargo(), Double.valueOf(200));
+        assertEquals(saldos.getAbono(), Double.valueOf(0));
 
         cuentasList.stream().forEach(s -> {
             try{
@@ -200,4 +220,56 @@ public class SaldosControllerTests {
             }
         });
     }
+
+    @Test
+    @Order(2)
+    public void shouldAddAbono()throws Exception{
+        String cuenta = "100001001";
+        Integer ejercicio = Calendar.getInstance().get(Calendar.YEAR);
+        Integer periodo = Calendar.getInstance().get(Calendar.MONTH) + 1;
+        mockMvc.perform(
+                get("/v1/saldos/100001001")
+                        .header("authToken", authToken)
+                        .contentType(APPLICATION_JSON)
+                        .param("empresaId", usuario.getEmpresaId().toString())
+                        .param("ejercicio", String.valueOf(ejercicio))
+                        .param("periodo", String.valueOf(periodo))
+                        .param("abono", String.valueOf(200))
+                        .param("cargo", String.valueOf(0))
+        ).andExpect(status().isOk());
+
+        Saldos saldos = saldosService.findByEjercicioPeriodo("100001001", usuario.getEmpresaId(), ejercicio, periodo);
+        assertEquals(saldos.getAbono(), Double.valueOf(200));
+        assertEquals(saldos.getCargo(), Double.valueOf(0));
+        saldos = saldosService.findByEjercicioPeriodo("100000000", usuario.getEmpresaId(), ejercicio, periodo);
+        assertEquals(saldos.getAbono(), Double.valueOf(200));
+        assertEquals(saldos.getCargo(), Double.valueOf(0));
+
+        cuentasList.stream().forEach(s -> {
+            try{
+                saldosService.delete(s.getCuenta(), usuario.getEmpresaId(), ejercicio, periodo);
+            }catch(Exception e){
+
+            }
+        });
+    }
+
+    /*@Test
+    public void shouldFailWhenMissingCuenta() throws Exception{
+        LocalDate fecha = LocalDate.now();
+        String cuenta = "100001003";
+        Integer ejercicio = fecha.getYear();
+        Integer periodo = fecha.getMonthValue();
+        mockMvc.perform(
+                get("/v1/saldos/" + cuenta)
+                        .header("authToken", authToken)
+                        .contentType(APPLICATION_JSON)
+                        .param("empresaId", usuario.getEmpresaId().toString())
+                        .param("ejercicio", String.valueOf(ejercicio))
+                        .param("periodo", String.valueOf(periodo))
+                        .param("importe", String.valueOf(200))
+                        .param("esCargo", String.valueOf(false))
+        ).andExpect(status().isBadRequest())
+        .andExpect(jsonPath("code").value("404"));
+    }*/
 }

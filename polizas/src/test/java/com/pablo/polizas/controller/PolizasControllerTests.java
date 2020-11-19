@@ -77,7 +77,6 @@ public class PolizasControllerTests {
                 .cuenta("100000000")
                 .empresaId(usuario.getEmpresaId())
                 .naturaleza(1)
-                .cuentaPadre("")
                 .nombre("Cuenta inicial 1")
                 .esDetalle(false)
                 .esInicial(true)
@@ -144,16 +143,16 @@ public class PolizasControllerTests {
                 .fecha(fecha)
                 .tipoId(1)
                 .usuarioId(usuario.getId())
-                .polizasDetalles(detalles)
+                //.polizasDetalles(detalles)
                 .build();
 
         String json = mapper.writeValueAsString(polizas);
         MvcResult result = mockMvc.perform(
-                post("/polizas")
+                post("/v1/polizas")
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("authToken", token)
                 .content(json)
-        ).andExpect(status().isOk())
+        ).andExpect(status().isCreated())
                 .andExpect(jsonPath("id").isNotEmpty())
                 .andReturn();
         json = result.getResponse().getContentAsString();

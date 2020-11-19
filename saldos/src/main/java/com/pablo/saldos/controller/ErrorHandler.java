@@ -1,5 +1,8 @@
 package com.pablo.saldos.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.pablo.saldos.model.ErrorBean;
 import feign.FeignException;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpStatus;
@@ -15,10 +18,15 @@ import java.util.Map;
 @RestControllerAdvice
 public class ErrorHandler {
 
-    @ExceptionHandler(FeignException.Conflict.class)
-    public HttpEntity shouldFeignException(FeignException e){
-        Map<String, Object> body = new HashMap<>();
-        body.put("message", e.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    @ExceptionHandler(FeignException.class)
+    public ResponseEntity shouldFeignException(FeignException e){
+        String content = e.contentUTF8();
+        ErrorBean errorBean = null;
+        try {
+            errorBean = new ObjectMapper().readValue(content, ErrorBean.class);
+        } catch (JsonProcessingException jsonProcessingException) {
+            jsonProcessingException.printStackTrace();
+        }
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorBean);
     }
 }
