@@ -23,7 +23,7 @@ public class PolizasCustomRepositoryImpl implements PolizasCustomRepository {
                 "WHERE empresaId = :empresaId " +
                 "AND tipoId = :tipoId " +
                 "AND ejercicio = :ejercicio " +
-                "AND periodd = :periodo");
+                "AND periodo = :periodo");
         query.setParameter("empresaId", empresaId);
         query.setParameter("tipoId", tipoId);
         query.setParameter("ejercicio", ejercicio);

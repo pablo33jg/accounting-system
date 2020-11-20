@@ -3,6 +3,7 @@ package com.pablo.polizas.service;
 import com.pablo.polizas.exception.IdEntityNotFoundException;
 import com.pablo.polizas.model.Polizas;
 import com.pablo.polizas.model.PolizasPk;
+import com.pablo.polizas.repository.ConsecutivosRepository;
 import com.pablo.polizas.repository.PolizasRepository;
 import com.pablo.polizas.repository.UtilDao;
 import com.pablo.polizas.util.FiltroWrapper;
@@ -28,6 +29,9 @@ public class PolizasService {
 
     @Autowired
     UtilDao utilDao;
+
+    @Autowired
+    private ConsecutivosRepository consecutivosRepository;
 
     private Polizas exists(PolizasPk polizasPk){
         return polizasRepository.findById(polizasPk)

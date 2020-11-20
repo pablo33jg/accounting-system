@@ -1,0 +1,32 @@
+micronaut:
+  application:
+    name: tipospolizas
+  security:
+    authentication: bearer
+    token:
+      jwt:
+        signatures:
+          secret:
+            generator:
+              secret: '"${JWT_GENERATOR_SIGNATURE_SECRET:pleaseChangeThisSecretForANewOne}"'
+datasources:
+  default:
+    url: jdbc:sqlserver://localhost:1433;databaseName=tempdb
+    driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: sa
+    password: ''
+    schema-generate: CREATE_DROP
+    dialect: SQL_SERVER
+eureka:
+  client:
+    registration:
+      enabled: true
+    defaultZone: ${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}
+tracing:
+  zipkin:
+    enabled: true
+    http:
+      url: http://localhost:9411
+    sampler:
+      probability: 0.1
+jpa.default.properties.hibernate.hbm2ddl.auto: update
