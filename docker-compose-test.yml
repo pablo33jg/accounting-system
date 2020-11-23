@@ -1,0 +1,121 @@
+version: '3.3' 
+services:
+        zipkin:
+                image: openzipkin/zipkin:2.11
+                ports:
+                        - 9411:9411
+        registry:
+                image: pablo32/registry:0.0.1
+                ports:
+                        - 8761:8761
+                environment:
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+        gateway:
+                image: pablo32/gateway:0.0.1
+                environment:
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+                        - ZUUL_ROUTES_LOGIN_PATH=/login-service/**
+                        - ZUUL_ROUTES_LOGIN_SERVICEID=login-service
+                        - ZULL_ROUTES_CUENTAS_PATH=/cuentas-service/**
+                        - ZUUL_ROUTES_CUENTAS_SERVICEID=cuentas-service
+                        - ZUUL_ROUTES_EMPRESAS_PATH=/empresas-service/**
+                        - ZUUL_ROUTES_EMPRESAS_SERVICEID=empresas-service
+                        - ZUUL_ROUTES_SALDOS_PATH=/saldos-service/**
+                        - ZUZL_ROUTES_SALDOS_SERVICEID=saldos-service
+                ports:
+                        - 8765:8765
+                links:
+                        - registry
+                        - zipkin
+        monitor:
+                image: pablo32/monitor:0.0.1
+                environment:
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                ports: 
+                        - 3010:8080
+
+        login-service:
+                image: pablo32/login-center:0.0.1-snapshot
+                environment:
+                        - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.14:1433;databaseName=usuarios
+                        - SPRING_DATASOURCE_USERNAME=adminu
+                        - SPRING_DATASOURCE_PASSWORD=3124ep5U1
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                        - SPRING_BOOT_ADMIN_URL=http://monitor:8080
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+                links:
+                        - registry
+                        - zipkin
+                        - monitor
+      
+        cuentas-service:
+                image: pablo32/cuentas:0.0.1-snapshot
+                environment:
+                        - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.14:1433;databaseName=cuentas
+                        - SPRING_DATASOURCE_USERNAME=cuentasu
+                        - SPRING_DATASOURCE_PASSWORD=3124ep5C1
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                        - SPRING_BOOT_ADMIN_URL=http://monitor:8080
+                        #- SPRING_JPA_SHOW_SQL=true
+                links:
+                        #- postgres
+                        - registry
+                        - zipkin
+                        - monitor
+                        #- logstash
+        empresas-service:
+                image: pablo32/empresas-con:0.0.1-snapshot
+                environment:
+                        - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.14:1433;databaseName=empresas
+                        - SPRING_DATASOURCE_USERNAME=empresasu
+                        - SPRING_DATASOURCE_PASSWORD=3124ep5E1
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                        - SPRING_BOOT_ADMIN_URL=http://monitor:8080
+                        #- SPRING_JPA_SHOW_SQL=true
+                links:
+                        #- postgres
+                        - registry
+                        - zipkin
+                        - monitor
+                        #- logstash
+        saldos-service:
+                image: pablo32/saldos-con:0.0.1-snapshot
+                environment:
+                        - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.14:1433;databaseName=saldos
+                        - SPRING_DATASOURCE_USERNAME=saldosu
+                        - SPRING_DATASOURCE_PASSWORD=3124ep5S1
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                        - SPRING_BOOT_ADMIN_URL=http://monitor:8080
+                        #- SPRING_JPA_SHOW_SQL=true
+                links:
+                        #- postgres
+                        - registry
+                        - zipkin
+                        - monitor
+                        #- logstash
+
+        prometheus:
+                image: prom/prometheus:v2.3.2
+                ports:
+                        - 9090:9090
+                volumes:
+                        - ./prometheus.yaml:/etc/prometheus/prometheus.yml
+                        - prom-data:/prometheus
+                command:
+                        - --config.file=/etc/prometheus/prometheus.yml
+        grafana:
+                image: grafana/grafana:5.2.2
+                ports:
+                        - "3000:3000"
+                depends_on:
+                        - prometheus
+                links:
+                        - prometheus
+                #restart: always
+
+volumes:
+        prom-data:

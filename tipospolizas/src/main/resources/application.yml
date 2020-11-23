@@ -1,3 +1,22 @@
+endpoints:
+  info:
+    enabled: true
+    sensitive: false
+  articulos:
+    enabled: true
+  routes:
+    enabled: true
+    sensitive: false
+  prometheus:
+    enabled: true
+    sensitive: false
+  beans:
+    enabled: true
+    sensitive: false
+  health:
+    status:
+      http-mapping:
+        UP: 200
 micronaut:
   application:
     name: tipospolizas
@@ -9,13 +28,20 @@ micronaut:
           secret:
             generator:
               secret: '"${JWT_GENERATOR_SIGNATURE_SECRET:pleaseChangeThisSecretForANewOne}"'
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+        descriptions: true
+        step: PT1M
+    enabled: true
 datasources:
   default:
-    url: jdbc:sqlserver://localhost:1433;databaseName=tempdb
+    url: jdbc:sqlserver://${MSSQL_HOST:localhost}:${MSSQL_PORT:1433};databaseName=${MSSQL_DATABASE_NAME:tipospolizas}
     driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    username: sa
-    password: ''
-    schema-generate: CREATE_DROP
+    username: ${MSSQL_USERNAME:tiposu}
+    password: ${MSSQL_PASSWORD:3124ep5T1}
+    #schema-generate: CREATE_DROP
     dialect: SQL_SERVER
 eureka:
   client:
@@ -29,4 +55,12 @@ tracing:
       url: http://localhost:9411
     sampler:
       probability: 0.1
-jpa.default.properties.hibernate.hbm2ddl.auto: update
+jpa.default.properties.hibernate.hbm2ddl.auto: none
+hystrix.stream.enabled: false
+jwt.secret: pablo
+jwt.seconds-expire: 60
+
+flyway:
+  datasources:
+    default:
+      locations: classpath:databasemigrations

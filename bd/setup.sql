@@ -121,3 +121,19 @@ BEGIN
   CREATE USER polizasu FOR LOGIN polizasu
   ALTER SERVER ROLE sysadmin ADD MEMBER polizasu
 END
+
+IF NOT EXISTS (SELECT name FROM master.dbo.sysdatabases
+WHERE '[' + name + ']' = 'tipospolizas'
+or name = 'tipospolizas')
+BEGIN
+  CREATE DATABASE tipospolizas
+END
+
+GO
+
+IF NOT EXISTS (SELECT name FROM master.sys.server_principals WHERE name = 'tiposu')
+BEGIN
+  CREATE LOGIN tiposu WITH PASSWORD = '3124ep5T1'
+  CREATE USER tiposu FOR LOGIN tiposu
+  ALTER SERVER ROLE sysadmin ADD MEMBER tiposu
+END
