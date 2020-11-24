@@ -19,3 +19,7 @@ scrape_configs:
     metrics_path: '/actuator/prometheus'
     static_configs:
       - targets: ['saldos-service:8083']
+  - job_name: 'tipos-polizas-service'
+    metrics_path: '/prometheus'
+    static_configs:
+      - targets: ['tipos-polizas-service:8081']

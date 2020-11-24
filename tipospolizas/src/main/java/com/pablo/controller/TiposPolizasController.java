@@ -7,6 +7,7 @@ import com.pablo.model.TiposPolizas;
 import com.pablo.model.TiposPolizasPk;
 import com.pablo.service.TiposPolizasService;
 import io.micronaut.http.HttpResponse;
+import io.micronaut.http.HttpStatus;
 import io.micronaut.http.annotation.*;
 import io.micronaut.http.annotation.Error;
 
@@ -32,6 +33,7 @@ public class TiposPolizasController {
     }
 
     @Post
+    @Status(HttpStatus.CREATED)
     public TiposPolizas insert(@Valid @Body TiposPolizas tiposPolizas){
         return tiposPolizasService.save(tiposPolizas);
     }

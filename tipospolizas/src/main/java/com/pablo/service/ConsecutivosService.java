@@ -20,6 +20,7 @@ public class ConsecutivosService {
                 .orElseGet(() -> save(empresaId));
         Integer next = consecutivos.getConsecutivo();
         consecutivos.setConsecutivo(next + 1);
+        consecutivosRepository.flush();
         return next;
     }
 

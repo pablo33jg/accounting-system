@@ -22,7 +22,9 @@ services:
                         - ZUUL_ROUTES_EMPRESAS_PATH=/empresas-service/**
                         - ZUUL_ROUTES_EMPRESAS_SERVICEID=empresas-service
                         - ZUUL_ROUTES_SALDOS_PATH=/saldos-service/**
-                        - ZUZL_ROUTES_SALDOS_SERVICEID=saldos-service
+                        - ZUUL_ROUTES_SALDiOS_SERVICEID=saldos-service
+                        - ZUUL_ROUTES_TIPOSPOLIZAS_PATH=/tipos-polizas-service/**
+                        - ZUUL_ROUTES_TIPOSPOLIZAS_SERVICEID=tipos-polizas-service
                 ports:
                         - 8765:8765
                 links:
@@ -97,7 +99,23 @@ services:
                         - zipkin
                         - monitor
                         #- logstash
-
+        tipos-polizas-service:
+                image: pablo32/tipos-polizas-con:0.0.1-snapshot
+                environment:
+                        - MICRONAUT_SERVER_HOST=tipos-polizas-service
+                        - MICRONAUT_SERVER_PORT=8081
+                        - MSSQL_HOST=192.168.0.14
+                        - MSSQL_PORT=1433
+                        - MSSQL_DATABASE_NAME=tipospolizas
+                        - MSSQL_USERNAME=tiposu
+                        - MSSQL_PASSWORD=3124ep5T1
+                        - EUREKA_HOST=http://registry
+                        - EUREKA_PORT=8761
+                        - ZIPKIN_HOST=http://zipkin
+                        - ZIPKIN_PORT=9411
+                links: 
+                        - registry
+                        - zipkin
         prometheus:
                 image: prom/prometheus:v2.3.2
                 ports:
