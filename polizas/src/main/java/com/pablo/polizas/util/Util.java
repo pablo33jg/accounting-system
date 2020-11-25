@@ -9,6 +9,9 @@ import java.util.Random;
 
 public class Util {
 
+    public static final Integer NATURALEZA_ACREEDORA = 1;
+    public static final Integer NATURALEZA_DEUDORA = 2;
+
     public static String randomString(Integer size){
         Random r = new Random();
         String cadenaAleatoria = "";

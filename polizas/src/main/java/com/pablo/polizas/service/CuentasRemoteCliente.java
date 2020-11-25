@@ -15,10 +15,6 @@ public interface CuentasRemoteCliente {
             @RequestParam("empresaId") Integer empresaId,
             @RequestHeader("authToken") String authToken);
 
-    @PostMapping
-    CuentasBean createCuenta(@RequestBody CuentasBean cuentasBean,
-                             @RequestHeader("authToken") String authToken);
-
     @DeleteMapping("{cuenta}")
     void deleteCuentas(@PathVariable("cuenta") String cuenta,
                        @RequestParam("empresaId") Integer empresaId,
@@ -30,4 +26,10 @@ public interface CuentasRemoteCliente {
             @RequestParam("empresaId") Integer empresaId,
             @RequestHeader("authToken") String authToken
     );
+
+    @PostMapping
+    CuentasBean insert(
+            @RequestBody CuentasBean cuentasBean,
+
+            @RequestHeader("authToken")String authToken);
 }

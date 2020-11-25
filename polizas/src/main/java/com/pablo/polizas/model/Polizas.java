@@ -71,9 +71,18 @@ public class Polizas {
     @Column(name = "Usuarioid")
     private Integer usuarioId;
 
+    @Column(name = "Fechacreacion")
+    @JsonDeserialize(using = CustomJsonDateDeserializer.class, as = LocalDateTime.class)
+    @JsonSerialize(using = CustomJsonDateSerializer.class, as = LocalDateTime.class)
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "Usuariomodificacionid")
+    private Integer usuarioModificacionId;
+
     @Column(name = "Fechamodificacion")
     //@JsonFormat(shape= JsonFormat.Shape.STRING, pattern="yyyy-mm-ddThh:mm:ss", timezone = "America/Mexico_City")
     @JsonDeserialize(using = CustomJsonDateDeserializer.class, as = LocalDateTime.class)
+    @JsonSerialize(using = CustomJsonDateSerializer.class, as = LocalDateTime.class)
     private LocalDateTime fechaModificacion;
 
     @OneToMany(targetEntity = PolizasDetalles.class)

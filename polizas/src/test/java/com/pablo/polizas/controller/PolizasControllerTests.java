@@ -1,13 +1,12 @@
 package com.pablo.polizas.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pablo.polizas.PolizasApplication;
-import com.pablo.polizas.model.CuentasBean;
-import com.pablo.polizas.model.Polizas;
-import com.pablo.polizas.model.PolizasDetalles;
-import com.pablo.polizas.model.UsuariosBean;
+import com.pablo.polizas.model.*;
 import com.pablo.polizas.service.CuentasRemoteCliente;
 import com.pablo.polizas.service.PolizasService;
+import com.pablo.polizas.service.TiposPolizasRemoteService;
 import com.pablo.polizas.service.UtilService;
 import com.pablo.polizas.util.JwtTokenUtil;
 import com.pablo.polizas.util.Util;
@@ -61,6 +60,9 @@ public class PolizasControllerTests {
     @Autowired
     CuentasRemoteCliente cuentasRemoteCliente;
 
+    @Autowired
+    TiposPolizasRemoteService tiposPolizasRemoteService;
+
     private String token;
     private UsuariosBean usuario;
 
@@ -72,66 +74,60 @@ public class PolizasControllerTests {
                 .empresaId(1)
                 .build();
         token = "Bearer " + jwtTokenUtil.generateToken(usuario);
+    }
 
+    private TiposPolizasBean createTipo(String tipo, String descripcion) {
+        TiposPolizasBean tiposPolizasBean = TiposPolizasBean.builder().tipo(tipo)
+                .descripcion(descripcion)
+                .empresaId(1)
+                .build();
+        return tiposPolizasRemoteService.insert(tiposPolizasBean, token);
+    }
+
+    private CuentasBean createCuentaPadre(String cuenta, String nombre, Integer naturaleza){
         CuentasBean cuentas = CuentasBean.builder()
-                .cuenta("100000000")
+                .cuenta(cuenta)
                 .empresaId(usuario.getEmpresaId())
-                .naturaleza(1)
-                .nombre("Cuenta inicial 1")
+                .naturaleza(naturaleza)
+                .nombre(nombre)
                 .esDetalle(false)
                 .esInicial(true)
                 .esDeResultados(false)
                 .build();
-        cuentasRemoteCliente.createCuenta(cuentas, token);
+        return cuentasRemoteCliente.insert(cuentas, token);
+    }
 
-        cuentas = CuentasBean.builder()
-                .cuenta("100001000")
+    private CuentasBean createCuentaDetalle(String cuenta, String nombre, String cuentaPadre, Integer naturaleza){
+        CuentasBean cuentas = CuentasBean.builder()
+                .cuenta(cuenta)
                 .empresaId(usuario.getEmpresaId())
-                .naturaleza(1)
-                .cuentaPadre("100000000")
-                .nombre("Cuenta segundo nivel 1")
-                .esDetalle(false)
-                .esInicial(false)
-                .esDeResultados(false)
-                .build();
-        cuentasRemoteCliente.createCuenta(cuentas, token);
-
-        cuentas = CuentasBean.builder()
-                .cuenta("100001001")
-                .empresaId(usuario.getEmpresaId())
-                .naturaleza(1)
-                .cuentaPadre("100001000")
-                .nombre("Cuenta detlle 1")
+                .naturaleza(naturaleza)
+                .nombre(nombre)
+                .cuentaPadre(cuentaPadre)
                 .esDetalle(true)
                 .esInicial(false)
                 .esDeResultados(false)
                 .build();
-        cuentasRemoteCliente.createCuenta(cuentas, token);
-
-        cuentas = CuentasBean.builder()
-                .cuenta("100001002")
-                .empresaId(usuario.getEmpresaId())
-                .naturaleza(1)
-                .cuentaPadre("100001000")
-                .nombre("Cuenta detlle 2")
-                .esDetalle(true)
-                .esInicial(false)
-                .esDeResultados(false)
-                .build();
-        cuentasRemoteCliente.createCuenta(cuentas, token);
+        return cuentasRemoteCliente.insert(cuentas, token);
     }
 
     @Test
     public void shouldSavePoliza() throws Exception{
         LocalDateTime fecha = utilService.now();
         System.out.println(fecha.toString());
+        TiposPolizasBean tipo = createTipo("Dr", "Diario");
+        CuentasBean cuentaPadreCargo = createCuentaPadre("100000000", "Bancos", Util.NATURALEZA_ACREEDORA);
+        CuentasBean cuentaCargo = createCuentaDetalle("100001001", "Bancomer", cuentaPadreCargo.getCuenta(), Util.NATURALEZA_ACREEDORA);
+
+        CuentasBean cuentaPadreAbono = createCuentaPadre("100000000", "Bancos", Util.NATURALEZA_DEUDORA);
+        CuentasBean cuentaAbono = createCuentaDetalle("100001001", "Bancomer", cuentaPadreAbono.getCuenta(), Util.NATURALEZA_DEUDORA);
         PolizasDetalles detalle1 = PolizasDetalles.builder()
-                .cuenta("100001001")
+                .cuenta(cuentaCargo.getCuenta())
                 .abono(0d)
                 .cargo(100d)
                 .build();
         PolizasDetalles detalle2 = PolizasDetalles.builder()
-                .cuenta("100001002")
+                .cuenta(cuentaAbono.getCuenta())
                 .abono(100d)
                 .cargo(0d).build();
         List<PolizasDetalles> detalles = Stream.of(detalle1,detalle2).collect(Collectors.toList());
@@ -141,7 +137,7 @@ public class PolizasControllerTests {
                 .ejercicio(fecha.getYear())
                 .periodo(fecha.getMonthValue())
                 .fecha(fecha)
-                .tipoId(1)
+                .tipoId(tipo.getTipoId())
                 .usuarioId(usuario.getId())
                 //.polizasDetalles(detalles)
                 .build();
@@ -157,7 +153,7 @@ public class PolizasControllerTests {
                 .andReturn();
         json = result.getResponse().getContentAsString();
         polizas = mapper.readValue(json, Polizas.class);
-        polizasService.delete(polizas.getPk());
+        //polizasService.delete(polizas.getPk());
         System.out.println(json);
     }
 }

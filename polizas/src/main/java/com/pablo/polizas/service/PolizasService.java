@@ -54,6 +54,7 @@ public class PolizasService {
 
     public Polizas save(Polizas polizas, String authToken){
         polizas.setFechaModificacion(utilDao.now());
+        polizas.setFechaCreacion(polizas.getFechaModificacion());
         Long numero = polizasRepository.max(polizas.getEmpresaId(), polizas.getTipoId(), polizas.getEjercicio(), polizas.getPeriodo());
         polizas.setNumero(numero.intValue() + 1);
         polizas = polizasRepository.save(polizas);
@@ -64,7 +65,7 @@ public class PolizasService {
 
     public Polizas update(Polizas polizas, String authToken){
         Polizas entity = exists(polizas.getPk());
-        BeanUtils.copyProperties(polizas, entity);
+        BeanUtils.copyProperties(polizas, entity, "usaurioId", "fechaCreacion");
         entity.setFechaModificacion(utilDao.now());
         entity.setPolizasDetalles(polizasDetallesSevice.save(entity.getPolizasDetalles(), authToken));
         return entity;

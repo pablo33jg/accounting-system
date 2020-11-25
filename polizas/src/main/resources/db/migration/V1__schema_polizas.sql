@@ -8,6 +8,8 @@ CREATE TABLE Polizas(
     Concepto VARCHAR(200) NOT NULL,
     Fecha DATETIME NOT NULL,
     UsuarioId INT NULL,
+    FechaCreacion DATETIME NOT NULL,
+    UsuarioModificacionId INT NULL,
     FechaModificacion DATETIME NOT NULL,
     CONSTRAINT [PK_Polizas] PRIMARY KEY CLUSTERED(
         [EmpresaId] ASC,
