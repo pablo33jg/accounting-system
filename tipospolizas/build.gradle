@@ -30,7 +30,7 @@ dependencies {
     implementation("javax.annotation:javax.annotation-api")
     implementation("io.micronaut:micronaut-http-client")
     compileOnly("org.projectlombok:lombok")
-    implementation("io.micronaut:micronaut-discovery-client")
+    //implementation("io.micronaut:micronaut-discovery-client")
     implementation("io.micronaut:micronaut-tracing")
     implementation("io.opentracing.brave:brave-opentracing")
     runtimeOnly("io.zipkin.brave:brave-instrumentation-http")

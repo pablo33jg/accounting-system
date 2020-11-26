@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@FeignClient(name = "saldos-service", url = "http://localhost:8085/saldos-service")
+//@FeignClient(name = "saldos-service", url = "http://localhost:8765/saldos-service/v1/saldos")
+@FeignClient(name = "saldos-service", url = "http://localhost:8083/v1/saldos")
 public interface SaldosRemoteClient {
 
     @GetMapping("{cuenta}")

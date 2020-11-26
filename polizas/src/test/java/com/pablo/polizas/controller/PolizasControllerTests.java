@@ -119,8 +119,8 @@ public class PolizasControllerTests {
         CuentasBean cuentaPadreCargo = createCuentaPadre("100000000", "Bancos", Util.NATURALEZA_ACREEDORA);
         CuentasBean cuentaCargo = createCuentaDetalle("100001001", "Bancomer", cuentaPadreCargo.getCuenta(), Util.NATURALEZA_ACREEDORA);
 
-        CuentasBean cuentaPadreAbono = createCuentaPadre("100000000", "Bancos", Util.NATURALEZA_DEUDORA);
-        CuentasBean cuentaAbono = createCuentaDetalle("100001001", "Bancomer", cuentaPadreAbono.getCuenta(), Util.NATURALEZA_DEUDORA);
+        CuentasBean cuentaPadreAbono = createCuentaPadre("200000000", "Porveedores", Util.NATURALEZA_DEUDORA);
+        CuentasBean cuentaAbono = createCuentaDetalle("200001001", "Pablo", cuentaPadreAbono.getCuenta(), Util.NATURALEZA_DEUDORA);
         PolizasDetalles detalle1 = PolizasDetalles.builder()
                 .cuenta(cuentaCargo.getCuenta())
                 .abono(0d)
@@ -139,7 +139,7 @@ public class PolizasControllerTests {
                 .fecha(fecha)
                 .tipoId(tipo.getTipoId())
                 .usuarioId(usuario.getId())
-                //.polizasDetalles(detalles)
+                .polizasDetalles(detalles)
                 .build();
 
         String json = mapper.writeValueAsString(polizas);
@@ -149,7 +149,7 @@ public class PolizasControllerTests {
                 .header("authToken", token)
                 .content(json)
         ).andExpect(status().isCreated())
-                .andExpect(jsonPath("id").isNotEmpty())
+                .andExpect(jsonPath("numero").isNotEmpty())
                 .andReturn();
         json = result.getResponse().getContentAsString();
         polizas = mapper.readValue(json, Polizas.class);

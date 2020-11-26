@@ -4,7 +4,7 @@ CREATE TABLE Polizas(
     Numero INT NOT NULL,
     Ejercicio INT NOT NULL,
     Periodo INT NOT NULL,
-    Poliza VARCHAR(10) NOT NULL,
+    Poliza VARCHAR(15) NOT NULL,
     Concepto VARCHAR(200) NOT NULL,
     Fecha DATETIME NOT NULL,
     UsuarioId INT NULL,
@@ -33,6 +33,7 @@ CREATE TABLE PolizasDetalles(
     Uuid VARCHAR(32) NULL,
     Cargo FLOAT NOT NULL,
     Abono FLOAT NOT NULL,
+    Poliza VARCHAR(15) NOT NULL,
     CONSTRAINT [PK_PolizasDeatalles] PRIMARY KEY CLUSTERED(
         [EmpresaId] ASC,
         [TipoId] ASC,

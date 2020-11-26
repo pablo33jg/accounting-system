@@ -12,6 +12,8 @@ import org.hibernate.validator.constraints.EAN;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 import java.util.Calendar;
 import java.util.List;
@@ -93,5 +95,7 @@ public class Polizas {
             @JoinColumn(name = "Ejercicio", referencedColumnName = "Ejercicio", insertable = false, updatable = false),
             @JoinColumn(name = "Periodo", referencedColumnName = "Periodo", insertable = false, updatable = false)
     })
+    @NotNull
+    @Size(min = 0)
     private List<PolizasDetalles> polizasDetalles;
 }

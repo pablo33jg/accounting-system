@@ -20,13 +20,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bc8cec4d-8db8-4328-bb2e-1a37c0d49e29" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/TiposPolizasBean.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/TiposPolizasRemoteService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/ConsecutivosService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/controller/PolizasController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/controller/PolizasController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/Polizas.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasDetalles.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/model/PolizasDetalles.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/CuentasRemoteCliente.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/CuentasRemoteCliente.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/PolizasService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/PolizasService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/SaldosRemoteClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/SaldosRemoteClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/TiposPolizasRemoteService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/java/com/pablo/polizas/service/TiposPolizasRemoteService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/V1__schema_polizas.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/main/resources/db/migration/V1__schema_polizas.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../polizas/src/test/java/com/pablo/polizas/controller/PolizasControllerTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/../polizas/src/test/java/com/pablo/polizas/controller/PolizasControllerTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../tipospolizas/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../tipospolizas/build.gradle" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -189,45 +196,45 @@
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="456" height="506" key="DebuggerActiveHint/0.27.1920.1053@0.27.1920.1053" timestamp="1605680069840" />
-    <state width="1874" height="593" key="GridCell.Tab.0.bottom" timestamp="1605799365623">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.0.bottom" timestamp="1606365844757">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.0.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796714" />
+    <state width="0" height="0" key="GridCell.Tab.0.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844757" />
     <state width="1874" height="593" key="GridCell.Tab.0.bottom/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365623" />
-    <state width="1874" height="593" key="GridCell.Tab.0.center" timestamp="1605799365621">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.0.center" timestamp="1606365844756">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.0.center/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796713" />
+    <state width="0" height="0" key="GridCell.Tab.0.center/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844756" />
     <state width="1874" height="593" key="GridCell.Tab.0.center/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365621" />
-    <state width="1874" height="593" key="GridCell.Tab.0.left" timestamp="1605799365620">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.0.left" timestamp="1606365844756">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.0.left/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796713" />
+    <state width="0" height="0" key="GridCell.Tab.0.left/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844756" />
     <state width="1874" height="593" key="GridCell.Tab.0.left/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365620" />
-    <state width="1874" height="593" key="GridCell.Tab.0.right" timestamp="1605799365622">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.0.right" timestamp="1606365844757">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.0.right/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796714" />
+    <state width="0" height="0" key="GridCell.Tab.0.right/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844757" />
     <state width="1874" height="593" key="GridCell.Tab.0.right/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365622" />
-    <state width="1874" height="593" key="GridCell.Tab.1.bottom" timestamp="1605799365627">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.1.bottom" timestamp="1606365844757">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.1.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796715" />
+    <state width="0" height="0" key="GridCell.Tab.1.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844757" />
     <state width="1874" height="593" key="GridCell.Tab.1.bottom/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365627" />
-    <state width="1874" height="593" key="GridCell.Tab.1.center" timestamp="1605799365625">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.1.center" timestamp="1606365844757">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.1.center/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796714" />
+    <state width="0" height="0" key="GridCell.Tab.1.center/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844757" />
     <state width="1874" height="593" key="GridCell.Tab.1.center/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365625" />
-    <state width="1874" height="593" key="GridCell.Tab.1.left" timestamp="1605799365625">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.1.left" timestamp="1606365844757">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.1.left/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796714" />
+    <state width="0" height="0" key="GridCell.Tab.1.left/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844757" />
     <state width="1874" height="593" key="GridCell.Tab.1.left/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365625" />
-    <state width="1874" height="593" key="GridCell.Tab.1.right" timestamp="1605799365626">
-      <screen x="0" y="27" width="6080" height="1413" />
+    <state width="0" height="0" key="GridCell.Tab.1.right" timestamp="1606365844757">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state width="1874" height="593" key="GridCell.Tab.1.right/0.27.1920.1053@0.27.1920.1053" timestamp="1605716796714" />
+    <state width="0" height="0" key="GridCell.Tab.1.right/0.27.1920.1053@0.27.1920.1053" timestamp="1606365844757" />
     <state width="1874" height="593" key="GridCell.Tab.1.right/0.27.6080.1413@0.27.6080.1413" timestamp="1605799365626" />
     <state width="960" height="526" key="XDebugger.FullValuePopup" timestamp="1605566193390">
       <screen x="0" y="27" width="1920" height="1053" />

@@ -9,9 +9,6 @@ import com.pablo.polizas.service.TiposPolizasRemoteService;
 import com.pablo.polizas.util.FiltroWrapper;
 import com.pablo.polizas.util.JwtTokenUtil;
 import com.pablo.polizas.util.ResponseListWrapper;
-import feign.Body;
-import jdk.jfr.BooleanFlag;
-import lombok.experimental.Delegate;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
@@ -20,8 +17,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @RestController
 @RequestMapping("v1/polizas")
@@ -64,13 +61,16 @@ public class PolizasController {
     ){
         if(result.hasErrors())
             throw InvalidRequestException.from("Datos incorrectos", result.getAllErrors());
-        validateTipoPoliza(polizas.getTipoId(), polizas.getEmpresaId());
+        String tipo = getTipoPoliza(polizas.getTipoId(), polizas.getEmpresaId(), authToken);
         UsuariosBean usuario = jwtTokenUtil.getClaim(authToken.substring(7));
         polizas.setUsuarioId(usuario.getId());
+        polizas.setPoliza(tipo);
         polizas.setUsuarioModificacionId(usuario.getId());
+        AtomicInteger consecutivo = new AtomicInteger(1);
         polizas.getPolizasDetalles().forEach(d -> {
             BeanUtils.copyProperties(polizas, d);
             CuentasBean cuentasBean = cuentasRemoteCliente.findByCuentaId(d.getCuenta(), d.getEmpresaId(), authToken);
+            d.setConsecutivo(consecutivo.getAndIncrement());
         });
         Optional<Double> sumaCargos = polizas.getPolizasDetalles().stream().map(d -> d.getCargo()).reduce(Double::sum);
         Optional<Double> sumaAbonos = polizas.getPolizasDetalles().stream().map(d -> d.getAbono()).reduce(Double::sum);
@@ -82,8 +82,9 @@ public class PolizasController {
         return polizasService.save(polizas, authToken);
     }
 
-    private void validateTipoPoliza(Integer tipoId, Integer empresaId){
-        TiposPolizasBean tiposPolizasBean = tiposPolizasRemoteService.getById(tipoId, empresaId);
+    private String getTipoPoliza(Integer tipoId, Integer empresaId, String authToken){
+        TiposPolizasBean tiposPolizasBean = tiposPolizasRemoteService.getById(tipoId, empresaId, authToken);
+        return tiposPolizasBean.getTipo();
     }
 
     @PutMapping
@@ -94,7 +95,7 @@ public class PolizasController {
     ){
         if(result.hasErrors())
             throw InvalidRequestException.from("Datos incorrectos", result.getAllErrors());
-        validateTipoPoliza(polizas.getTipoId(), polizas.getEmpresaId());
+        getTipoPoliza(polizas.getTipoId(), polizas.getEmpresaId(), authToken);
         UsuariosBean usuariosBean = jwtTokenUtil.getClaim(authToken.substring(7));
         polizas.setUsuarioModificacionId(usuariosBean.getId());
         return polizasService.update(polizas, authToken);

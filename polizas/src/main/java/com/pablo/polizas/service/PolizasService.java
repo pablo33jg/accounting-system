@@ -1,6 +1,7 @@
 package com.pablo.polizas.service;
 
 import com.pablo.polizas.exception.IdEntityNotFoundException;
+import com.pablo.polizas.model.ConsecutivosPk;
 import com.pablo.polizas.model.Polizas;
 import com.pablo.polizas.model.PolizasPk;
 import com.pablo.polizas.repository.ConsecutivosRepository;
@@ -26,6 +27,9 @@ public class PolizasService {
 
     @Autowired
     PolizasDetallesService polizasDetallesSevice;
+
+    @Autowired
+    ConsecutivosService consecutivosService;
 
     @Autowired
     UtilDao utilDao;
@@ -55,11 +59,19 @@ public class PolizasService {
     public Polizas save(Polizas polizas, String authToken){
         polizas.setFechaModificacion(utilDao.now());
         polizas.setFechaCreacion(polizas.getFechaModificacion());
-        Long numero = polizasRepository.max(polizas.getEmpresaId(), polizas.getTipoId(), polizas.getEjercicio(), polizas.getPeriodo());
-        polizas.setNumero(numero.intValue() + 1);
-        polizas = polizasRepository.save(polizas);
-        polizas.getPolizasDetalles().stream().forEach(d -> d.setNumero(numero.intValue() + 1));
+        //Long numero = polizasRepository.max(polizas.getEmpresaId(), polizas.getTipoId(), polizas.getEjercicio(), polizas.getPeriodo());
+        Integer numero = consecutivosService.findById(
+                ConsecutivosPk.builder()
+                .empresaId(polizas.getEmpresaId())
+                .tipoId(polizas.getTipoId())
+                .ejercicio(polizas.getEjercicio())
+                .periodo(polizas.getPeriodo())
+                .build());
+        polizas.setNumero(numero);
+        polizas.setPoliza(polizas.getPoliza() + numero);
+        polizas.getPolizasDetalles().stream().forEach(d -> d.setNumero(numero));
         polizas.setPolizasDetalles(polizasDetallesSevice.save(polizas.getPolizasDetalles(), authToken));
+        polizas = polizasRepository.save(polizas);
         return polizas;
     }
 
