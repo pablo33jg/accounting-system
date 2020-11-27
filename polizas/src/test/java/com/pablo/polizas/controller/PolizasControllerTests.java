@@ -118,7 +118,6 @@ public class PolizasControllerTests {
         TiposPolizasBean tipo = createTipo("Dr", "Diario");
         CuentasBean cuentaPadreCargo = createCuentaPadre("100000000", "Bancos", Util.NATURALEZA_ACREEDORA);
         CuentasBean cuentaCargo = createCuentaDetalle("100001001", "Bancomer", cuentaPadreCargo.getCuenta(), Util.NATURALEZA_ACREEDORA);
-
         CuentasBean cuentaPadreAbono = createCuentaPadre("200000000", "Porveedores", Util.NATURALEZA_DEUDORA);
         CuentasBean cuentaAbono = createCuentaDetalle("200001001", "Pablo", cuentaPadreAbono.getCuenta(), Util.NATURALEZA_DEUDORA);
         PolizasDetalles detalle1 = PolizasDetalles.builder()
@@ -153,7 +152,12 @@ public class PolizasControllerTests {
                 .andReturn();
         json = result.getResponse().getContentAsString();
         polizas = mapper.readValue(json, Polizas.class);
-        //polizasService.delete(polizas.getPk());
-        System.out.println(json);
+        cuentasRemoteCliente.deleteCuentas(cuentaCargo.getCuenta(), cuentaCargo.getEmpresaId(), token);
+        cuentasRemoteCliente.deleteCuentas(cuentaAbono.getCuenta(), cuentaAbono.getEmpresaId(), token);
+        cuentasRemoteCliente.deleteCuentas(cuentaPadreCargo.getCuenta(), cuentaPadreCargo.getEmpresaId(), token);
+        cuentasRemoteCliente.deleteCuentas(cuentaPadreAbono.getCuenta(), cuentaAbono.getEmpresaId(), token);
+        tiposPolizasRemoteService.delete(tipo.getTipoId(), tipo.getEmpresaId(), token);
+        polizasService.delete(polizas.getPk());
+        //System.out.println(json);
     }
 }

@@ -5,8 +5,8 @@ import com.pablo.polizas.model.CuentasBean;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-//@FeignClient(name = "cuentas-service", configuration = CuentasRemoteConfig.class, url = "http://localhost:8765/cuentas-service/v1/cuentas")
-@FeignClient(name = "cuentas-service", configuration = CuentasRemoteConfig.class, url = "http://localhost:8082/v1/cuentas")
+@FeignClient(name = "cuentas-service", configuration = CuentasRemoteConfig.class, url = "http://localhost:8765/cuentas-service/v1/cuentas")
+//@FeignClient(name = "cuentas-service", configuration = CuentasRemoteConfig.class, url = "http://localhost:8082/v1/cuentas")
 public interface CuentasRemoteCliente {
 
     @RequestMapping(method = RequestMethod.GET, value = "{cuenta}")

@@ -62,6 +62,15 @@ public class PolizasDetallesService {
         polizasDetallesRepository.deleteById(polizasDetallesPk);
     }
 
+    public void deleteByPoliza(PolizasPk polizasPk){
+        polizasDetallesRepository.deleteByEmpresaIdAndTipoIdAndEjercicioAndPeriodoAndNumero(
+                polizasPk.getEmpresaId(),
+                polizasPk.getTipoId(),
+                polizasPk.getEjercicio(),
+                polizasPk.getPeriodo(),
+                polizasPk.getNumero());
+    }
+
     public List<PolizasDetalles> find(Integer empresaId, Integer tipoId, Integer numero, Integer ejercicio, Integer periodo){
         return polizasDetallesRepository.findByPolizasPk(empresaId, tipoId, numero, ejercicio, periodo);
     }

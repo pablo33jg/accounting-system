@@ -30,4 +30,6 @@ public interface PolizasDetallesRepository extends JpaRepository<PolizasDetalles
             @Param("to")Calendar to,
             Pageable pageable
     );
+
+    void deleteByEmpresaIdAndTipoIdAndEjercicioAndPeriodoAndNumero(Integer empresaId, Integer tipoId, Integer ejercicio, Integer periodo, Integer numero);
 }

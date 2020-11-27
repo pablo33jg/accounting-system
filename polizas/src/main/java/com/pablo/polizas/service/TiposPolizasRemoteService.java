@@ -5,8 +5,8 @@ import feign.Body;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-//@FeignClient(name = "tipos-polizas-service", url = "http://localhost:8765/tipos-polizas-service/v1/tipos-polizas")
-@FeignClient(name = "tipos-polizas-service", url = "http://localhost:8080/v1/tipos-polizas")
+@FeignClient(name = "tipos-polizas-service", url = "http://localhost:8765/tipos-polizas-service/v1/tipos-polizas")
+//@FeignClient(name = "tipos-polizas-service", url = "http://localhost:8080/v1/tipos-polizas")
 public interface TiposPolizasRemoteService {
 
     @GetMapping("{tipoId}")

@@ -22,7 +22,7 @@ services:
                         - ZUUL_ROUTES_EMPRESAS_PATH=/empresas-service/**
                         - ZUUL_ROUTES_EMPRESAS_SERVICEID=empresas-service
                         - ZUUL_ROUTES_SALDOS_PATH=/saldos-service/**
-                        - ZUUL_ROUTES_SALDiOS_SERVICEID=saldos-service
+                        - ZUUL_ROUTES_SALDOS_SERVICEID=saldos-service
                         - ZUUL_ROUTES_TIPOSPOLIZAS_PATH=/tipos-polizas-service/**
                         - ZUUL_ROUTES_TIPOSPOLIZAS_SERVICEID=tipos-polizas-service
                 ports:

@@ -92,6 +92,7 @@ public class PolizasService {
     }
 
     public void delete(PolizasPk polizasPk){
+        polizasDetallesSevice.deleteByPoliza(polizasPk);
         polizasRepository.deleteById(polizasPk);
     }
 }
