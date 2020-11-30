@@ -137,3 +137,19 @@ BEGIN
   CREATE USER tiposu FOR LOGIN tiposu
   ALTER SERVER ROLE sysadmin ADD MEMBER tiposu
 END
+
+IF NOT EXISTS (SELECT name FROM master.dbo.sysdatabases
+WHERE '[' + name + ']' = 'modulos'
+or name = 'modulos')
+BEGIN
+  CREATE DATABASE modulos
+END
+
+GO
+
+IF NOT EXISTS (SELECT name FROM master.sys.server_principals WHERE name = 'modulosu')
+BEGIN
+  CREATE LOGIN modulosu WITH PASSWORD = '3124ep5M1'
+  CREATE USER modulosu FOR LOGIN modulosu
+  ALTER SERVER ROLE sysadmin ADD MEMBER modulosu
+END

@@ -2,6 +2,7 @@ package com.pablo.login.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pablo.login.exception.CredentialIncorrectException;
+import com.pablo.login.model.JwtExpiration;
 import com.pablo.login.model.Nonce;
 import com.pablo.login.model.Usuarios;
 import com.pablo.login.service.NonceService;
@@ -10,6 +11,7 @@ import com.pablo.login.service.UtilService;
 import com.pablo.login.util.JwtResponse;
 import com.pablo.login.util.JwtTokenUtil;
 import com.pablo.login.util.Util;
+import io.jsonwebtoken.ExpiredJwtException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -19,12 +21,13 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("v1")
-@CrossOrigin
+@RequestMapping("v1/login")
+//@CrossOrigin(origins = "http://localhost:4200")
 public class LoginController {
 
     private final NonceService nonceService;
@@ -80,15 +83,17 @@ public class LoginController {
         return ResponseEntity.ok(map);
     }
 
-    @PostMapping("login")
-    public String login(
+    @PostMapping
+    public JwtResponse login(
             @RequestBody Usuarios usuarios,
-            @RequestParam("pwd") String password
+            @RequestParam("pwd") String password,
+            @RequestHeader("authToken")String authToken
     ){
         authenticate(usuarios.getUserName(), password);
         final Usuarios userDetails = usuariosService.findByUserName(usuarios.getUserName());
         final String token = jwtTokenUtil.generateToken(userDetails);
-        return token;
+        Date fecha = jwtTokenUtil.getExpirationDateFromToken(token);
+        return JwtResponse.builder().token(token).expiration(fecha.getTime()).usuarioId(userDetails.getId()).build();
         //return JwtResponse.builder().token(token).build();
     }
 
@@ -104,5 +109,27 @@ public class LoginController {
         usuario.setAuthToken(null);
         usuario.setTokenExpires(null);
         usuariosService.update(usuario);
+    }
+
+    @GetMapping("expires")
+    public JwtExpiration getExpiration(
+            @RequestHeader("authToken")String authToken
+    ){
+        authToken = authToken.substring(7);
+        Date fecha = jwtTokenUtil.getExpirationDateFromToken(authToken);
+        return JwtExpiration.builder().expirtion(fecha.getTime()).build();
+    }
+
+    @PutMapping
+    public String update(
+            @RequestHeader("authToken") String authToken
+    ){
+        authToken = authToken.substring(7);
+        if(jwtTokenUtil.isTokenExpired(authToken))
+            throw new ExpiredJwtException(null, jwtTokenUtil.getAllClaimsFromToken(authToken), "Tocken expirado");
+        String userName = jwtTokenUtil.getUsernameFromToken(authToken);
+        final Usuarios userDetails = usuariosService.findByUserName(userName);
+        final String token = jwtTokenUtil.generateToken(userDetails);
+        return token;
     }
 }

@@ -71,9 +71,9 @@ public class RequestFilter implements Filter {
                             //response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
                         }
                     } catch (AuthTokenExpireException e) {
-                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
+                        //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
                     } catch (IllegalArgumentException | ExpiredJwtException e){
-                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
+                        //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
                     } catch (Exception e){
                         e.printStackTrace();
                     }

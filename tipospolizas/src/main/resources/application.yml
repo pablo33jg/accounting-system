@@ -54,7 +54,7 @@ tracing:
   zipkin:
     enabled: true
     http:
-      url: http://localhost:9411
+      url: ${ZIPKIN_HOST:localhost}:${ZIPKIN_PORT:9411}/
     sampler:
       probability: 1
 jpa.default.properties.hibernate.hbm2ddl.auto: none

@@ -25,6 +25,8 @@ services:
                         - ZUUL_ROUTES_SALDOS_SERVICEID=saldos-service
                         - ZUUL_ROUTES_TIPOSPOLIZAS_PATH=/tipos-polizas-service/**
                         - ZUUL_ROUTES_TIPOSPOLIZAS_SERVICEID=tipos-polizas-service
+                        - ZUUL_ROUTES_POLIZAS_PATH=/polizas-service/**
+                        - ZULL_ROUTES_POLIZAS_SERVICEID=polizas-service
                 ports:
                         - 8765:8765
                 links:
@@ -50,7 +52,22 @@ services:
                         - registry
                         - zipkin
                         - monitor
-      
+        polizas-service:
+                image: pablo32/polizas-con:0.0.1-snapshot
+                environment:
+                        - SPRING_DATASOURCE_URL=jdbc:sqlserver://192.168.0.14:1433;databaseName=polizas
+                        - SPRING_DATASOURCE_USERNAME=polizasu
+                        - SPRING_DATASOURCE_PASSWORD=3124ep5P1
+                        - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
+                        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
+                        - SPRING_BOOT_ADMIN_URL=http://monitor:8080
+                        #- SPRING_JPA_SHOW_SQL=true
+                links:
+                        #- postgres
+                        - registry
+                        - zipkin
+                        - monitor
+                        #- logstash
         cuentas-service:
                 image: pablo32/cuentas:0.0.1-snapshot
                 environment:

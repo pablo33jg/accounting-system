@@ -13,6 +13,7 @@ import com.pablo.polizas.util.Util;
 import jdk.jfr.ContentType;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.jupiter.api.Order;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.restdocs.AutoConfigureRestDocs;
@@ -32,6 +33,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -112,6 +114,7 @@ public class PolizasControllerTests {
     }
 
     @Test
+    @Order(1)
     public void shouldSavePoliza() throws Exception{
         LocalDateTime fecha = utilService.now();
         System.out.println(fecha.toString());
@@ -159,5 +162,72 @@ public class PolizasControllerTests {
         tiposPolizasRemoteService.delete(tipo.getTipoId(), tipo.getEmpresaId(), token);
         polizasService.delete(polizas.getPk());
         //System.out.println(json);
+    }
+
+    @Test
+    @Order(2)
+    public void shouldUpdateAPoliza() throws Exception{
+        LocalDateTime fecha = utilService.now();
+        System.out.println(fecha.toString());
+        TiposPolizasBean tipo = createTipo("Dr", "Diario");
+        CuentasBean cuentaPadreCargo = createCuentaPadre("100000000", "Bancos", Util.NATURALEZA_ACREEDORA);
+        CuentasBean cuentaCargo = createCuentaDetalle("100001001", "Bancomer", cuentaPadreCargo.getCuenta(), Util.NATURALEZA_ACREEDORA);
+        CuentasBean cuentaPadreAbono = createCuentaPadre("200000000", "Porveedores", Util.NATURALEZA_DEUDORA);
+        CuentasBean cuentaAbono = createCuentaDetalle("200001001", "Pablo", cuentaPadreAbono.getCuenta(), Util.NATURALEZA_DEUDORA);
+        PolizasDetalles detalle1 = PolizasDetalles.builder()
+                .cuenta(cuentaCargo.getCuenta())
+                .abono(0d)
+                .cargo(100d)
+                .build();
+        PolizasDetalles detalle2 = PolizasDetalles.builder()
+                .cuenta(cuentaAbono.getCuenta())
+                .abono(100d)
+                .cargo(0d).build();
+        List<PolizasDetalles> detalles = Stream.of(detalle1,detalle2).collect(Collectors.toList());
+        Polizas polizas = Polizas.builder()
+                .concepto("Poliza de prueba")
+                .empresaId(usuario.getEmpresaId())
+                .ejercicio(fecha.getYear())
+                .periodo(fecha.getMonthValue())
+                .fecha(fecha)
+                .tipoId(tipo.getTipoId())
+                .usuarioId(usuario.getId())
+                .polizasDetalles(detalles)
+                .build();
+
+        String json = mapper.writeValueAsString(polizas);
+        MvcResult result = mockMvc.perform(
+                post("/v1/polizas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .header("authToken", token)
+                        .content(json)
+        ).andExpect(status().isCreated())
+                .andReturn();
+        json = result.getResponse().getContentAsString();
+        polizas = mapper.readValue(json, Polizas.class);
+
+        polizas.setConcepto("Poliza modificada");
+        polizas.getPolizasDetalles().stream()
+                .filter(d -> d.getCuenta().equals(cuentaCargo.getCuenta()))
+                .forEach(d -> d.setCargo(500d));
+        polizas.getPolizasDetalles().stream()
+                .filter(d -> d.getCuenta().equals(cuentaAbono.getCuenta()))
+                .forEach(d -> d.setAbono(500d));
+
+        json = mapper.writeValueAsString(polizas);
+        mockMvc.perform(
+                put("/v1/polizas")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("authToken", token)
+                .content(json)
+        ).andExpect(status().isOk())
+                .andExpect(jsonPath("concepto").value(polizas.getConcepto()));
+
+        cuentasRemoteCliente.deleteCuentas(cuentaCargo.getCuenta(), cuentaCargo.getEmpresaId(), token);
+        cuentasRemoteCliente.deleteCuentas(cuentaAbono.getCuenta(), cuentaAbono.getEmpresaId(), token);
+        cuentasRemoteCliente.deleteCuentas(cuentaPadreCargo.getCuenta(), cuentaPadreCargo.getEmpresaId(), token);
+        cuentasRemoteCliente.deleteCuentas(cuentaPadreAbono.getCuenta(), cuentaAbono.getEmpresaId(), token);
+        tiposPolizasRemoteService.delete(tipo.getTipoId(), tipo.getEmpresaId(), token);
+        polizasService.delete(polizas.getPk());
     }
 }

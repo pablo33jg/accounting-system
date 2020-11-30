@@ -48,7 +48,7 @@ public class LoginFilter implements Filter {
         response.setHeader("Access-Control-Max-Age", "3600");
         response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
 
-        response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
+       // response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
 
 
         HttpServletRequest httpRequest = (HttpServletRequest)servletRequest;
@@ -67,21 +67,22 @@ public class LoginFilter implements Filter {
             else {
                 System.out.println("{Request:" + path + ",Method:" + method + ",Token:" + authToken + ",Fecha: " + new Date() + "}");
                 if (!path.equals(context + "/v1/login") &&
+                        !path.equals(context + "/v1/login/expires") &&
                         !path.equals(context + "/v1/nonce") &&
                         !path.equals(context + "/v1/nonce/") &&
                         !path.equals(context + "/error")) {
                     try {
                         if (!isValidJwtToken(authToken, httpRequest)) {
                             System.out.println("El authtoken " + authToken + " Es invalido");
-                            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
-                            return;
+                            //response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+                            //return;
                         }
                     } catch (AuthTokenExpireException e) {
-                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
-                        return;
+                        //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");
+                        //return;
                     } catch (IllegalArgumentException | ExpiredJwtException e){
-                        response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
-                        return;
+                        //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "Datos incorrectos");
+                        //return;
                     }
                 }
             }

@@ -14,4 +14,6 @@ public class JwtResponse {
     public JwtResponse(){}
 
     private String token;
+    private Long expiration;
+    private Integer usuarioId;
 }
