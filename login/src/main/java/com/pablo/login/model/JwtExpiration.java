@@ -10,5 +10,5 @@ public class JwtExpiration {
 
     @Tolerate public JwtExpiration(){}
 
-    private Long expirtion;
+    private Long expiration;
 }

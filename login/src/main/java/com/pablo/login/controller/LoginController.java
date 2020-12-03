@@ -86,8 +86,7 @@ public class LoginController {
     @PostMapping
     public JwtResponse login(
             @RequestBody Usuarios usuarios,
-            @RequestParam("pwd") String password,
-            @RequestHeader("authToken")String authToken
+            @RequestParam("pwd") String password
     ){
         authenticate(usuarios.getUserName(), password);
         final Usuarios userDetails = usuariosService.findByUserName(usuarios.getUserName());
@@ -117,7 +116,7 @@ public class LoginController {
     ){
         authToken = authToken.substring(7);
         Date fecha = jwtTokenUtil.getExpirationDateFromToken(authToken);
-        return JwtExpiration.builder().expirtion(fecha.getTime()).build();
+        return JwtExpiration.builder().expiration(fecha.getTime()).build();
     }
 
     @PutMapping
