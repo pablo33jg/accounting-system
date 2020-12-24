@@ -120,7 +120,7 @@ public class LoginController {
     }
 
     @PutMapping
-    public String update(
+    public JwtResponse update(
             @RequestHeader("authToken") String authToken
     ){
         authToken = authToken.substring(7);
@@ -129,6 +129,7 @@ public class LoginController {
         String userName = jwtTokenUtil.getUsernameFromToken(authToken);
         final Usuarios userDetails = usuariosService.findByUserName(userName);
         final String token = jwtTokenUtil.generateToken(userDetails);
-        return token;
+        Date fecha = jwtTokenUtil.getExpirationDateFromToken(token);
+        return JwtResponse.builder().token(token).expiration(fecha.getTime()).usuarioId(userDetails.getId()).build();
     }
 }

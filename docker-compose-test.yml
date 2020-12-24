@@ -48,7 +48,7 @@ services:
                         - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
                         - SPRING_BOOT_ADMIN_URL=http://monitor:8080
                         - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
-                        - SECONDS-EXPIRE=20000
+                        - SECONDS-EXPIRE=120
                 links:
                         - registry
                         - zipkin
