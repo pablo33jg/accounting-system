@@ -27,3 +27,7 @@ scrape_configs:
     metrics_path: '/actuator/prometheus'
     static_configs:
       - targets: ['polizas-service:8086']
+  - job_name: 'opciones-service'
+    metrics_path: '/prometheus'
+    static_configs:
+      - targets: ['opciones-service:8080']

@@ -20,5 +20,8 @@ public interface CuentasRepository extends JpaRepository<Cuentas, CuentasPk>{
             @Param("empresaId")Integer empresaId);
 
     @Query("FROM Cuentas cuentas WHERE nombre = :nombre AND empresaId = :empresaId")
-    Optional<Cuentas> findByCuenta(@Param("nombre") String nombre, @Param("empresaId") Integer empresaId);
+    Optional<Cuentas> findByNombre(@Param("nombre") String nombre, @Param("empresaId") Integer empresaId);
+
+    @Query("FROM Cuentas cuentas WHERE cuenta like %:cuenta% and empresaId = :empresaId")
+    List<Cuentas> findByCuenta(@Param("cuenta")String cuenta, @Param("empresaId")Integer empresaId);
 }

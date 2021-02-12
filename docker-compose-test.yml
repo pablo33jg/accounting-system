@@ -27,6 +27,8 @@ services:
                         - ZUUL_ROUTES_TIPOSPOLIZAS_SERVICEID=tipos-polizas-service
                         - ZUUL_ROUTES_POLIZAS_PATH=/polizas-service/**
                         - ZULL_ROUTES_POLIZAS_SERVICEID=polizas-service
+                        - ZUUL_ROUTES_OPCIONES_PATH=/opciones-service/**
+                        - ZUUL_ROUTES_OPCIONES_SERVICEID=opciones-service
                 ports:
                         - 8765:8765
                 links:
@@ -48,7 +50,7 @@ services:
                         - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://registry:8761/eureka/
                         - SPRING_BOOT_ADMIN_URL=http://monitor:8080
                         - SPRING_ZIPKIN_BASEURL=http://zipkin:9411/
-                        - SECONDS-EXPIRE=120
+                        - SECONDS-EXPIRE=1200
                 links:
                         - registry
                         - zipkin
@@ -127,6 +129,24 @@ services:
                         - MSSQL_DATABASE_NAME=tipospolizas
                         - MSSQL_USERNAME=tiposu
                         - MSSQL_PASSWORD=3124ep5T1
+                        - EUREKA_HOST=http://registry
+                        - EUREKA_PORT=8761
+                        - ZIPKIN_HOST=http://zipkin
+                        - ZIPKIN_PORT=9411
+                links: 
+                        - registry
+                        - zipkin
+                
+        opciones-service:
+                image: pablo32/modulos:0.0.1-snapshot
+                environment:
+                        - MICRONAUT_SERVER_HOST=opciones-service
+                        - MICRONAUT_SERVER_PORT=8080
+                        - MSSQL_HOST=192.168.0.14
+                        - MSSQL_PORT=1433
+                        - MSSQL_DATABASE_NAME=modulos
+                        - MSSQL_USERNAME=modulosu
+                        - MSSQL_PASSWORD=3124ep5M1
                         - EUREKA_HOST=http://registry
                         - EUREKA_PORT=8761
                         - ZIPKIN_HOST=http://zipkin

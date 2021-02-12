@@ -46,7 +46,7 @@ public class CuentasFilter implements Filter {
         response.setHeader("Access-Control-Max-Age", "3600");
         response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
 
-        response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
+        //response.setHeader("Access-Control-Allow-Headers", "Content-Type, x-requested-with, authToken");
 
         HttpServletRequest httpRequest = (HttpServletRequest)servletRequest;
 
@@ -69,7 +69,7 @@ public class CuentasFilter implements Filter {
                     try {
                         if (!isValidJwtToken(authToken, httpRequest)) {
                             System.out.println("El authtoken " + authToken + " Es invalido");
-                            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+                            //response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
                         }
                     } /*catch (AuthTokenExpireException e) {
                         //response.sendError(HttpServletResponse.SC_PRECONDITION_FAILED, "El token expir�");

@@ -81,4 +81,9 @@ public class CuentasController {
     ){
         return cuentasService.findNextLevel(CuentasPk.builder().cuenta(cuenta).empresaId(empresaId).build());
     }
+
+    @GetMapping("{cuenta}/completer")
+    public List<Cuentas> getBYCuenta(@PathVariable("cuenta")String cuenta, @RequestParam("empresaId")Integer empresaId){
+        return cuentasService.findByCuenta(cuenta, empresaId);
+    }
 }

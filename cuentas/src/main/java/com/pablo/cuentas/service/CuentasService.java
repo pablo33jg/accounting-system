@@ -34,7 +34,7 @@ public class CuentasService {
     }
 
     private void isDuplicated(Cuentas cuenta){
-        Optional<Cuentas> optional = cuentasRepository.findByCuenta(cuenta.getNombre(), cuenta.getEmpresaId());
+        Optional<Cuentas> optional = cuentasRepository.findByNombre(cuenta.getNombre(), cuenta.getEmpresaId());
         if(optional.isPresent()) {
             Cuentas entity = optional.get();
             if(!cuenta.getCuenta().equals(entity.getCuenta()))
@@ -107,5 +107,9 @@ public class CuentasService {
             throw HasSubLevelsException.from(cuentasPk.getCuenta());
         //verificar que no tenga polizas o saldos en el ejercicio
         cuentasRepository.deleteById(cuentasPk);
+    }
+
+    public List<Cuentas> findByCuenta(String cuenta, Integer empresaId){
+        return cuentasRepository.findByCuenta(cuenta, empresaId);
     }
 }
