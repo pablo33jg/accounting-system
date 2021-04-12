@@ -1,9 +1,7 @@
 package com.pablo.cuentas.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.Tolerate;
 
 import javax.persistence.*;
@@ -20,6 +18,8 @@ import java.util.Objects;
 @Getter
 @Setter
 @IdClass(CuentasPk.class)
+@EqualsAndHashCode(of = {"cuenta", "empresaId"})
+@ToString(of = {"cuenta", "empresaId", "nombre"})
 public class Cuentas {
 
     @Tolerate public Cuentas(){}
@@ -27,20 +27,6 @@ public class Cuentas {
     @JsonIgnore
     public CuentasPk getPk(){
         return CuentasPk.builder().cuenta(cuenta).empresaId(empresaId).build();
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Cuentas cuentas = (Cuentas) o;
-        return Objects.equals(cuenta, cuentas.cuenta) &&
-                Objects.equals(empresaId, cuentas.empresaId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(cuenta, empresaId);
     }
 
     @Id
