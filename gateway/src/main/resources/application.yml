@@ -11,6 +11,8 @@ zuul:
     usuarios:
       path: /login/**
       serviceId: login-service
+    users:
+      sensitiveHeaders: Authorization
 
 ribbon:
   eureka:
